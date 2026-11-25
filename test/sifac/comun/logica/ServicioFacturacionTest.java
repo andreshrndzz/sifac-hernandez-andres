@@ -32,30 +32,49 @@ public class ServicioFacturacionTest {
 
     @Test
     public void facturaContadoAplicaImpuestoYDescuento() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
         servicio.agregarLinea(factura, "PVC-050", 10);
-        assertEquals(10735.00, factura.calcularTotal(), 0.01);
+
+        // 2. EJECUTAR
+        double total = factura.calcularTotal();
+
+        // 3. VERIFICAR
+        assertEquals(10735.00, total, 0.01);
     }
 
     @Test
     public void facturaCreditoAplicaImpuestoYRecargo() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("2-2222", "CREDITO");
         servicio.agregarLinea(factura, "PVC-050", 10);
-        assertEquals(11526.00, factura.calcularTotal(), 0.01);
+
+        // 2. EJECUTAR
+        double total = factura.calcularTotal();
+
+        // 3. VERIFICAR
+        assertEquals(11526.00, total, 0.01);
     }
 
     @Test
     public void notaCreditoDevuelveTotalNegativo() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento nota = servicio.abrirNotaCredito("3-3333");
         servicio.agregarLinea(nota, "PVC-050", 10);
-        assertEquals(-11300.00, nota.calcularTotal(), 0.01);
+
+        // 2. EJECUTAR
+        double total = nota.calcularTotal();
+
+        // 3. VERIFICAR
+        assertEquals(-11300.00, total, 0.01);
     }
 
     @Test
     public void cierreDeCajaMixtoSumaPolimorficamente() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         List<Documento> delDia = new ArrayList<>();
 
@@ -72,26 +91,42 @@ public class ServicioFacturacionTest {
         delDia.add(d2);
         delDia.add(d3);
 
-        assertEquals(10961.00, servicio.cerrarCaja(delDia), 0.01);
+        // 2. EJECUTAR
+        double cierre = servicio.cerrarCaja(delDia);
+
+        // 3. VERIFICAR
+        assertEquals(10961.00, cierre, 0.01);
     }
 
     @Test
     public void documentoSinLineasTieneTotalCero() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
-        assertEquals(0.00, factura.calcularTotal(), 0.01);
+
+        // 2. EJECUTAR
+        double total = factura.calcularTotal();
+
+        // 3. VERIFICAR
+        assertEquals(0.00, total, 0.01);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void cantidadCeroLanzaExcepcion() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
+
+        // 2. EJECUTAR y 3. VERIFICAR
         servicio.agregarLinea(factura, "PVC-050", 0);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void clienteNoRegistradoLanzaExcepcion() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
+
+        // 2. EJECUTAR y 3. VERIFICAR
         servicio.abrirFactura("9-9999", "CONTADO");
     }
 
@@ -101,46 +136,67 @@ public class ServicioFacturacionTest {
 
     @Test
     public void proformaAplicaImpuestoSinDescuentoNiRecargo() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento proforma = servicio.abrirProforma("1-1111", 15);
         servicio.agregarLinea(proforma, "PVC-050", 10);
-        assertEquals(11300.00, proforma.calcularTotal(), 0.01);
+
+        // 2. EJECUTAR
+        double total = proforma.calcularTotal();
+
+        // 3. VERIFICAR
+        assertEquals(11300.00, total, 0.01);
     }
 
     @Test
     public void agregarLineaDescuentaExistenciasYDeshacerLasRepone() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
-
-        // PVC-050 inicia con 100 unidades
         assertEquals(100, servicio.consultarProducto("PVC-050").getExistencias());
 
+        // 2. EJECUTAR (agregar y luego deshacer)
         servicio.agregarLinea(factura, "PVC-050", 15);
         assertEquals(85, servicio.consultarProducto("PVC-050").getExistencias());
 
-        // Al deshacer con PilaOperaciones, vuelve a 100 y el documento queda sin lineas
-        assertTrue(servicio.deshacerUltimaLinea(factura));
+        boolean deshecho = servicio.deshacerUltimaLinea(factura);
+
+        // 3. VERIFICAR
+        assertTrue(deshecho);
         assertEquals(100, servicio.consultarProducto("PVC-050").getExistencias());
         assertEquals(0.00, factura.calcularTotal(), 0.01);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void ventaQueSuperaExistenciasEsRechazada() {
+    @Test
+    public void ventaQueSuperaExistenciasEsRechazadaYConservaEstado() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
-        // PVC-050 tiene 100 en stock; pedir 150 debe lanzar IllegalArgumentException
-        servicio.agregarLinea(factura, "PVC-050", 150);
+        int stockAntes = servicio.consultarProducto("PVC-050").getExistencias();
+
+        // 2. EJECUTAR y 3. VERIFICAR
+        try {
+            servicio.agregarLinea(factura, "PVC-050", 150);
+            fail("Debio lanzar IllegalArgumentException por existencias insuficientes");
+        } catch (IllegalArgumentException ex) {
+            assertEquals(stockAntes, servicio.consultarProducto("PVC-050").getExistencias());
+            assertEquals(0, factura.getLineas().size());
+            assertEquals(0.00, factura.calcularTotal(), 0.01);
+        }
     }
 
     @Test
     public void cerrarDocumentoActualizaHistorialYEncolaParaEnvio() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         Documento factura = servicio.abrirFactura("1-1111", "CONTADO");
         assertEquals("ABIERTO", factura.getEstadoActual());
 
+        // 2. EJECUTAR
         servicio.agregarLinea(factura, "PVC-050", 5);
         servicio.cerrarDocumento(factura);
 
+        // 3. VERIFICAR
         assertEquals("PENDIENTE_ENVIO", factura.getEstadoActual());
         assertEquals(1, servicio.getColaEnvio().tamano());
 
@@ -152,6 +208,7 @@ public class ServicioFacturacionTest {
 
     @Test
     public void ordenamientoPorMontoYBusquedaBinariaPorNumeroFuncionan() {
+        // 1. PREPARAR
         ServicioFacturacion servicio = crearServicio();
         List<Documento> delDia = new ArrayList<>();
 
@@ -168,12 +225,15 @@ public class ServicioFacturacionTest {
         delDia.add(d2);
         delDia.add(d3);
 
+        // 2. EJECUTAR
         List<Documento> ordenados = servicio.listarOrdenadosPorMonto(delDia);
+        Documento buscado = servicio.buscarDocumentoPorNumero(delDia, "FCR-001");
+
+        // 3. VERIFICAR
         assertEquals("NC-001", ordenados.get(0).getNumero());
         assertEquals("FCR-001", ordenados.get(1).getNumero());
         assertEquals("FC-001", ordenados.get(2).getNumero());
 
-        Documento buscado = servicio.buscarDocumentoPorNumero(delDia, "FCR-001");
         assertNotNull(buscado);
         assertEquals("FCR-001", buscado.getNumero());
         assertNull(servicio.buscarDocumentoPorNumero(delDia, "FC-999"));

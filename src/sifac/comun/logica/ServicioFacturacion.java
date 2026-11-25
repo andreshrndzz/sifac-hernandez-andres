@@ -19,8 +19,8 @@ import sifac.comun.estructuras.PilaOperaciones;
 
 /**
  * Capa logica del sistema SIFAC. Coordina las operaciones de facturacion usando
- * los repositorios inyectados y las estructuras propias.
- * RESTRICCION ESTRICTA: esta clase NO contiene salida a consola (System.out).
+ * los repositorios inyectados y las estructuras propias. RESTRICCION ESTRICTA:
+ * esta clase NO contiene salida a consola (System.out).
  */
 public class ServicioFacturacion {
 
@@ -94,7 +94,8 @@ public class ServicioFacturacion {
 
     /**
      * Agrega una línea validando cantidad > 0, existencia del producto y stock
-     * suficiente en inventario, y apila la línea en PilaOperaciones (Semanas 2, 5 y 9).
+     * suficiente en inventario, y apila la línea en PilaOperaciones (Semanas 2,
+     * 5 y 9).
      */
     public void agregarLinea(Documento d, String codigo, int cantidad) {
         if (d == null) {
@@ -117,8 +118,8 @@ public class ServicioFacturacion {
     }
 
     /**
-     * Deshace la última línea agregada al documento indicado usando PilaOperaciones
-     * y repone las existencias en el inventario.
+     * Deshace la última línea agregada al documento indicado usando
+     * PilaOperaciones y repone las existencias en el inventario.
      */
     public boolean deshacerUltimaLinea(Documento d) {
         if (d == null || pilaDeshacer.estaVacia()) {
@@ -136,7 +137,8 @@ public class ServicioFacturacion {
     }
 
     /**
-     * Sobrecarga sin parámetros para mantener compatibilidad con llamadas previas.
+     * Sobrecarga sin parámetros para mantener compatibilidad con llamadas
+     * previas.
      */
     public boolean deshacerUltimaLinea() {
         return deshacerUltimaLinea(ultimoDocumentoModificado);
@@ -178,35 +180,45 @@ public class ServicioFacturacion {
         }
         procesandoEnvio = true;
         hiloEnvio = new Thread(() -> {
-            while (procesandoEnvio) {
-                try {
+            try {
+                while (true) {
                     Documento doc = colaEnvio.esperarYDesencolar();
-                    if (doc != null) {
-                        Thread.sleep(400); // Simula tiempo de despacho en segundo plano
-                        doc.cambiarEstado("ENVIADO");
-                        synchronized (ServicioFacturacion.this) {
-                            documentosEnviados++;
-                        }
+                    if (doc == null) {
+                        break; // Cola cerrada y sin elementos pendientes
                     }
-                } catch (InterruptedException ex) {
-                    Thread.currentThread().interrupt();
-                    break;
+                    Thread.sleep(300); // Procesamiento fuera del monitor de la cola (Video 4)
+                    doc.cambiarEstado("ENVIADO");
+                    synchronized (ServicioFacturacion.this) {
+                        documentosEnviados++;
+                    }
                 }
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            } finally {
+                procesandoEnvio = false;
             }
         }, "consumidor-cola-envio");
-        hiloEnvio.setDaemon(true);
         hiloEnvio.start();
     }
 
-    public synchronized void detenerProcesadorEnvio() {
-        procesandoEnvio = false;
-        if (hiloEnvio != null) {
-            hiloEnvio.interrupt();
+    public void detenerProcesadorEnvio() {
+        colaEnvio.cerrar();
+        Thread trabajador;
+        synchronized (this) {
+            trabajador = hiloEnvio;
+        }
+        if (trabajador != null) {
+            try {
+                trabajador.join(3000); // Espera a que procese los documentos restantes
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
     /**
-     * Cierre de caja polimórfico (Semana 1 y 2): suma calcularTotal() sin condicionales.
+     * Cierre de caja polimórfico (Semana 1 y 2): suma calcularTotal() sin
+     * condicionales.
      */
     public double cerrarCaja(List<Documento> delDia) {
         double total = 0;
@@ -217,8 +229,8 @@ public class ServicioFacturacion {
     }
 
     /**
-     * Devuelve una nueva lista con los documentos del día ordenados de menor a mayor
-     * monto total usando Collections.sort y Comparator (Semana 6).
+     * Devuelve una nueva lista con los documentos del día ordenados de menor a
+     * mayor monto total usando Collections.sort y Comparator (Semana 6).
      */
     public List<Documento> listarOrdenadosPorMonto(List<Documento> delDia) {
         List<Documento> copia = new ArrayList<>(delDia);
@@ -227,8 +239,8 @@ public class ServicioFacturacion {
     }
 
     /**
-     * Busca un documento por su número usando orden natural (Comparable)
-     * y Collections.binarySearch (Semana 6).
+     * Busca un documento por su número usando orden natural (Comparable) y
+     * Collections.binarySearch (Semana 6).
      */
     public Documento buscarDocumentoPorNumero(List<Documento> delDia, String numero) {
         if (delDia == null || delDia.isEmpty() || numero == null) {

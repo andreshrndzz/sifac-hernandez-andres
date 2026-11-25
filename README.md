@@ -3,7 +3,7 @@
 **Curso:** BIS06 · Programación III — Universidad Latina de Costa Rica  
 **Estudiante:** Andrés Hernández  
 **Docente:** Bryan Alejandro Vega Rondón  
-**Requisitos:** Java SE 17+, Apache NetBeans, JUnit 4/5
+**Entorno:** Java SE 17+, Apache NetBeans, JUnit 4
 
 ---
 
@@ -21,8 +21,8 @@ src/sifac/
 │   │                   RepositorioClientesMemoria, RepositorioProductosMemoria,
 │   │                   RepositorioClientesPadron, ProtocoloPadron, ServicioPadronException (S11)
 │   └── logica/         ServicioFacturacion (reglas de negocio, cero System.out)
-├── caja/ui/            ConsolaCaja (menú de los 9 requisitos funcionales), EnviarDocumento
-├── cliente/presentacion/ ConsolaTipoCambio (módulo de tipo de cambio BCCR / simulado en memoria)
+├── caja/ui/            ConsolaCaja (clase principal con menú de 9 requisitos), EnviarDocumento
+├── cliente/presentacion/ ConsolaTipoCambio (módulo de tipo de cambio con datos simulados y caché)
 ├── servidor/           RepositorioTipoCambio, TipoCambioEnMemoria, TipoCambioBCCR, ServicioTipoCambio
 ├── padron/             ServidorConcurrente (puerto 5051), AtencionCliente, RepositorioPadron, ClienteMasivo
 ├── central/            CentralDemo (puerto 5052, confirmación ACK e idempotencia)

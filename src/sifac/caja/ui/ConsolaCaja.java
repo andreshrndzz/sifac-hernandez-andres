@@ -15,9 +15,9 @@ import sifac.comun.entidades.Producto;
 import sifac.comun.logica.ServicioFacturacion;
 
 /**
- * Capa de presentacion: consola del cajero.
- * RESTRICCION: No calcula impuestos, descuentos ni recargos.
- * Solo pide datos, llama al ServicioFacturacion y muestra resultados.
+ * Capa de presentacion: consola del cajero. RESTRICCION: No calcula impuestos,
+ * descuentos ni recargos. Solo pide datos, llama al ServicioFacturacion y
+ * muestra resultados.
  */
 public class ConsolaCaja {
 
@@ -40,7 +40,7 @@ public class ConsolaCaja {
         Documento actual = null;
         boolean salir = false;
 
-        // Inicia el hilo consumidor en segundo plano que vacía la ColaEnvio (Semanas 8, 9 y 10)
+        // Inicia el hilo consumidor en segundo plano que vacia la ColaEnvio (Semanas 8, 9 y 10)
         servicio.iniciarProcesadorEnvioSegundoPlano();
 
         while (!salir) {
@@ -261,9 +261,12 @@ public class ConsolaCaja {
                     break;
 
                 case "0":
-                case "6_SALIR":
                     salir = true;
                     servicio.detenerProcesadorEnvio();
+                    System.out.printf("Resumen cola de envio -> Producidos: %d | Procesados: %d | Pendientes: %d%n",
+                            servicio.getColaEnvio().getTotalEncolados(),
+                            servicio.getDocumentosEnviados(),
+                            servicio.getColaEnvio().tamano());
                     System.out.println("Sesion finalizada.");
                     break;
 
@@ -286,21 +289,19 @@ public class ConsolaCaja {
     }
 
     /**
-     * Punto de entrada de la aplicacion de caja.
-     * Si recibe argumentos (host puerto cedula), ejecuta la consulta directa de Semana 11.
-     * Si no recibe argumentos, abre el menu interactivo completo.
+     * Punto de entrada de la aplicacion de caja. - Sin argumentos: usa
+     * RepositorioClientesMemoria (autonomo para Entrega 1). - Con argumentos
+     * (host puerto [cedula]): usa RepositorioClientesPadron (Red).
      */
     public static void main(String[] args) {
-        String host = args.length > 0 ? args[0] : "localhost";
-        int puerto = args.length > 1 ? Integer.parseInt(args[1]) : 5051;
-
-        // =========================================================================
-        // PUNTO DE INYECCION DE DEPENDENCIAS (Semana 2 y Semana 11):
-        // - Con ServidorConcurrente encendido en 5051, usa RepositorioClientesPadron
-        // - Para correr en una sola maquina sin servidor externo, usa RepositorioClientesMemoria
-        // =========================================================================
-        // RepositorioClientes repoClientes = new RepositorioClientesMemoria();
-        RepositorioClientes repoClientes = new RepositorioClientesPadron(host, puerto);
+        RepositorioClientes repoClientes;
+        if (args.length >= 2) {
+            String host = args[0];
+            int puerto = Integer.parseInt(args[1]);
+            repoClientes = new RepositorioClientesPadron(host, puerto);
+        } else {
+            repoClientes = new RepositorioClientesMemoria();
+        }
 
         RepositorioProductos repoProductos = new RepositorioProductosMemoria();
         ServicioFacturacion servicio = new ServicioFacturacion(repoClientes, repoProductos);

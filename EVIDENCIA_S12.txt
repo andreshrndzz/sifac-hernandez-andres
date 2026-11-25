@@ -1,0 +1,120 @@
+================================================================================
+BIS06 PROGRAMACIÓN III - SEMANA 12 (VERIFICACIÓN DE PRIMERA ENTREGA - AVANCE 1)
+Estudiante: Andrés Hernández
+Repositorio: https://github.com/andreshrndzz/sifac-hernandez-andres
+Fecha: 24 de noviembre de 2026
+================================================================================
+
+1. ARQUITECTURA, CAPAS Y PUNTO DE INYECCIÓN (ETAPA 1 - VIDEO 1)
+--------------------------------------------------------------------------------
+- Punto de composición e inyección: `sifac.caja.ui.ConsolaCaja` (método `main`).
+  Allí se selecciona la implementación concreta del contrato `RepositorioClientes`
+  (`new RepositorioClientesMemoria()` por defecto para ejecución autónoma en Entrega 1,
+  o `new RepositorioClientesPadron(host, puerto)` cuando se invoca con parámetros de red)
+  y se inyecta por constructor en `ServicioFacturacion`.
+- Recorrido de una consulta por las capas (respetando la regla de dependencia):
+  [Presentación: sifac.caja.ui.ConsolaCaja]
+       --> pide cédula al usuario y llama a servicio.abrirFactura(cedula, forma)
+  [Lógica: sifac.comun.logica.ServicioFacturacion]
+       --> invoca repoClientes.buscarPorCedula(cedula) sobre la interfaz (cero imports de red o UI)
+  [Datos: sifac.comun.datos.RepositorioClientesMemoria / RepositorioClientesPadron]
+       --> localiza los datos y construye la entidad
+  [Entidades: sifac.comun.entidades.Cliente / Documento]
+       --> representa el dominio transversal sin depender de ninguna otra capa.
+- Jerarquía polimórfica de Documento (Semana 1):
+  * FacturaContado: (subtotal * 1.13) * 0.95 (5% descuento por pago inmediato)
+  * FacturaCredito: (subtotal * 1.13) * 1.02 (2% recargo por financiamiento a 30 días)
+  * NotaCredito:    -(subtotal * 1.13) (devolución que resta en el cierre de caja)
+  * Proforma:       subtotal * 1.13 (cotización con vigencia, sin descuento ni recargo)
+
+2. VERIFICACIÓN DE ESTRUCTURAS DE DATOS PROPIAS (ETAPA 2 - VIDEO 2)
+--------------------------------------------------------------------------------
+- Lista enlazada de estados (`sifac.comun.estructuras.HistorialEstados` + `NodoEstado`):
+  * Cada Documento inicia en estado "ABIERTO" (tamaño = 1).
+  * Al cerrar pasa a "CERRADO" -> "PENDIENTE_ENVIO" -> "ENVIADO" (tamaño = 4).
+  * Recorrido con puntero auxiliar `actual` sin desplazar `cabeza`.
+- Lista enlazada de líneas (`sifac.comun.estructuras.ListaLineas` + `NodoLinea`):
+  * Soporta inserción, eliminación, recorrido y operaciones avanzadas (buscar, getLineaMayor,
+    consolidar duplicados e invertir referencias en O(n) sin duplicar memoria).
+- Pila de deshacer (`sifac.comun.estructuras.PilaOperaciones` + `NodoLinea`):
+  * Disciplina LIFO en O(1) sobre `cima`. Al deshacer la última línea agregada, retira
+    la línea del documento, recalcula el total y repone el stock en `Producto`.
+  * Caso borde pila vacía: `desapilar()` devuelve `null` y `deshacerUltimaLinea()` devuelve `false`
+    sin lanzar `EmptyStackException`.
+- Cola de envío (`sifac.comun.estructuras.ColaEnvio` + `NodoDoc`):
+  * Disciplina FIFO en O(1) con referencias `frente` y `fin` (encolar sin ciclos).
+  * Al desencolar F001, F002 y F003, sale primero F001.
+  * Caso borde cola vacía: cuando `frente` queda en `null`, `desencolar()` limpia `fin = null`
+    para evitar nodos fantasma inalcanzables.
+
+3. ÍNDICES, ORDENAMIENTO Y CIERRE CONTROLADO (ETAPA 3 - VIDEO 3)
+--------------------------------------------------------------------------------
+- Ordenamiento por monto: `ServicioFacturacion.listarOrdenadosPorMonto(delDia)` crea una copia
+  de la lista y aplica `Collections.sort` con `Comparator.comparingDouble(Documento::calcularTotal)`.
+- Búsqueda binaria por número: `ServicioFacturacion.buscarDocumentoPorNumero(delDia, numero)`
+  ordena previamente una copia con `Collections.sort` (orden natural `Comparable` de `Documento`)
+  para cumplir la precondición de `Collections.binarySearch`. Un código ausente retorna valor
+  negativo y se traduce en `null`.
+- Cierre de caja controlado: Suma polimórficamente `calcularTotal()` sobre los documentos cerrados
+  del día (FacturaContado +10735.00, FacturaCredito +11526.00, NotaCredito -11300.00 = 10961.00).
+
+4. CONCURRENCIA, SINCRONIZACIÓN Y PRODUCTOR/CONSUMIDOR (ETAPA 4 - VIDEO 4)
+--------------------------------------------------------------------------------
+- Sincronización de inventario (`sifac.comun.entidades.Producto`):
+  * `public synchronized void descontarExistencias(int cantidad)` protege en una sola sección
+    crítica atómica la validación de stock y el descuento sobre el monitor del objeto `Producto`.
+  * Evidencia reproducible en `sifac.pruebas.DemoCondicionCarrera` y `EVIDENCIA_CONDICION_CARRERA.md`:
+    Con 10 unidades iniciales y 30 hilos solicitando 1 unidad:
+    - Sin sincronizar: 30 ventas aprobadas, 0 rechazadas, existencias finales = -20 (inconsistente).
+    - Con synchronized: 10 ventas aprobadas, 20 rechazadas, existencias finales = 0 (consistente).
+- Productor / Consumidor en ColaEnvio:
+  * Productor: `ConsolaCaja` al cerrar documentos llama a `colaEnvio.encolar(d)` (`notifyAll()`).
+  * Consumidor: hilo `consumidor-cola-envio` ejecuta `colaEnvio.esperarYDesencolar()` (`while (frente == null && !cerrada) wait()`),
+    procesa el envío fuera del monitor de la cola y actualiza el estado a `ENVIADO`.
+  * Cierre controlado: al salir de `ConsolaCaja` (opción 0), `detenerProcesadorEnvio()` cierra la cola,
+    despierta al trabajador, espera con `join()` a que procese todos los pendientes e imprime
+    producidos, procesados y pendientes (= 0).
+
+5. MATRIZ DE COMPROBACIONES DE CASOS DE NEGOCIO (ETAPA 5 - VIDEO 5)
+--------------------------------------------------------------------------------
+Caso 1 | Apertura y cálculo de Factura Contado (cliente 1-1111, 10 x PVC-050 @ 1000)
+  - Prueba:   ServicioFacturacionTest#facturaContadoAplicaImpuestoYDescuento
+  - Esperado: Total = 10735.00 (10000 + 13% IVA - 5% desc), estado ABIERTO.
+  - Observado: APROBADO (10735.00 exacto).
+
+Caso 2 | Rechazo por existencias insuficientes y conservación de estado (150 > 100 en stock)
+  - Prueba:   ServicioFacturacionTest#ventaQueSuperaExistenciasEsRechazadaYConservaEstado
+  - Esperado: Lanza IllegalArgumentException y conserva stock = 100, líneas = 0, total = 0.00.
+  - Observado: APROBADO (excepción lanzada y estado previo intacto).
+
+Caso 3 | Rechazo por cliente no registrado (cédula 9-9999)
+  - Prueba:   ServicioFacturacionTest#clienteNoRegistradoLanzaExcepcion
+  - Esperado: Lanza IllegalArgumentException("Cliente no registrado").
+  - Observado: APROBADO.
+
+Caso 4 | Deshacer última línea con PilaOperaciones y reposición de inventario
+  - Prueba:   ServicioFacturacionTest#agregarLineaDescuentaExistenciasYDeshacerLasRepone
+  - Esperado: Stock baja de 100 a 85 al agregar 15, y vuelve a 100 al deshacer; total = 0.00.
+  - Observado: APROBADO.
+
+Caso 5 | Ordenamiento por monto y búsqueda binaria por código (existente y ausente)
+  - Prueba:   ServicioFacturacionTest#ordenamientoPorMontoYBusquedaBinariaPorNumeroFuncionan
+  - Esperado: Orden ascendente NC-001 -> FCR-001 -> FC-001; binarySearch("FCR-001") encontrado;
+              binarySearch("FC-999") retorna null.
+  - Observado: APROBADO.
+
+6. LIMITACIONES ACTUALES Y LISTA DE PENDIENTES PARA ENTREGA 2 (ETAPA 6 - VIDEO 6)
+--------------------------------------------------------------------------------
+- Estado actual (Avance 1): Todos los 9 requisitos funcionales y requisitos técnicos de Semanas 1-10
+  operan en una sola máquina con almacenamiento en memoria, estructuras propias, 19 pruebas unitarias
+  en verde y sincronización verificada.
+- Pendientes registrados para Entrega 2 (Semana 15):
+  1. [PENDIENTE] Integrar de extremo a extremo el Servidor Central real con persistencia en disco,
+     consecutivo centralizado y descuento de inventario distribuido mediante sockets TCP (en Semana 11
+     se construyó el prototipo `CentralDemo` en puerto 5052).
+  2. [PENDIENTE] Conectar en `ConsolaCaja` el envío automático por socket hacia el Servidor Central
+     desde el hilo consumidor de `ColaEnvio` con manejo de reintentos e idempotencia (ACK/CONFLICTO).
+  3. [PENDIENTE] Integrar el módulo `ServicioTipoCambio` dentro del flujo de facturación en dólares
+     de `ConsolaCaja` con respaldo de caché ante fallos del servicio externo del BCCR.
+  4. [PENDIENTE] Realizar la auditoría formal de cierre de sockets y flujos de la Semana 13.
+================================================================================

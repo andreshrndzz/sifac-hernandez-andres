@@ -22,18 +22,25 @@ public class ColaEnvio {
     private NodoDoc frente;
     private NodoDoc fin;
     private int cantidad;
+    private boolean cerrada;
+    private int totalEncolados;
 
     public ColaEnvio() {
         this.frente = null;
         this.fin = null;
         this.cantidad = 0;
+        this.cerrada = false;
+        this.totalEncolados = 0;
     }
 
     /**
-     * Productor (Semanas 5 y 10): Agrega un documento al final de la cola en O(1)
-     * sin ciclos y despierta al hilo consumidor con notifyAll().
+     * Productor (Semanas 5 y 10): Agrega un documento al final de la cola en
+     * O(1) sin ciclos y despierta al hilo consumidor con notifyAll().
      */
     public synchronized void encolar(Documento d) {
+        if (cerrada) {
+            throw new IllegalStateException("La cola de envio ya fue cerrada");
+        }
         NodoDoc nuevo = new NodoDoc(d);
         if (frente == null) {
             frente = nuevo;
@@ -43,12 +50,14 @@ public class ColaEnvio {
             fin = nuevo;
         }
         cantidad++;
+        totalEncolados++;
         notifyAll();
     }
 
     /**
-     * Retira y devuelve el documento del frente de la cola, o null si está vacía.
-     * Limpia la referencia fin cuando sale el último elemento (Sección 2.4).
+     * Retira y devuelve el documento del frente de la cola, o null si está
+     * vacía. Limpia la referencia fin cuando sale el último elemento (Sección
+     * 2.4).
      */
     public synchronized Documento desencolar() {
         if (frente == null) {
@@ -66,14 +75,35 @@ public class ColaEnvio {
     }
 
     /**
-     * Consumidor bloqueante (Semana 10): Espera con wait() mientras la cola esté
-     * vacía y desencola apenas el productor encole un documento.
+     * Consumidor bloqueante (Semana 10 / Video 4): Espera con wait() mientras
+     * la cola esté vacía y abierta. Si la cola se cierra, termina de entregar
+     * los pendientes y devuelve null para finalizar el hilo de forma
+     * controlada.
      */
     public synchronized Documento esperarYDesencolar() throws InterruptedException {
-        while (frente == null) {
+        while (frente == null && !cerrada) {
             wait();
         }
+        if (frente == null && cerrada) {
+            return null;
+        }
         return desencolar();
+    }
+
+    /**
+     * Cierra la cola de forma controlada y despierta al consumidor (Video 4).
+     */
+    public synchronized void cerrar() {
+        this.cerrada = true;
+        notifyAll();
+    }
+
+    public synchronized boolean isCerrada() {
+        return cerrada;
+    }
+
+    public synchronized int getTotalEncolados() {
+        return totalEncolados;
     }
 
     public synchronized Documento verFrente() {
