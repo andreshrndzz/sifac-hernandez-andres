@@ -36,6 +36,17 @@ public abstract class Documento implements Comparable<Documento> {
      */
     private volatile boolean cerrado;
 
+    // Moneda del documento (requisito 14). Los montos internos siempre están en
+    // colones; si se factura en dólares se guarda el tipo de cambio usado.
+    public static final String MONEDA_COLONES = "CRC";
+    public static final String MONEDA_DOLARES = "USD";
+    private String moneda;
+    private double tipoCambio;
+
+    // Consecutivo global que asigna el Servidor Central (requisito 13).
+    // Lo escribe el hilo consumidor y lo lee el menú: volatile.
+    private volatile String consecutivoCentral;
+
     /**
      * Constructor que recibe el número y el cliente. La fecha se fija
      * automáticamente con la fecha del día y el historial inicia en ABIERTO.
@@ -51,6 +62,9 @@ public abstract class Documento implements Comparable<Documento> {
         this.historial = new HistorialEstados();
         this.historial.registrarEstado(ESTADO_ABIERTO);
         this.cerrado = false;
+        this.moneda = MONEDA_COLONES;
+        this.tipoCambio = 1.0;
+        this.consecutivoCentral = null;
     }
 
     public String getNumero() {
@@ -106,6 +120,46 @@ public abstract class Documento implements Comparable<Documento> {
             throw new IllegalStateException("El documento " + numero
                     + " ya esta cerrado (" + getEstadoActual() + ") y no admite cambios");
         }
+    }
+
+    /**
+     * Marca el documento para facturarse en dólares con el tipo de cambio de
+     * venta indicado. Solo se permite mientras el documento está abierto.
+     *
+     * @param tipoCambioVenta colones por dólar
+     */
+    public void facturarEnDolares(double tipoCambioVenta) {
+        validarAbierto();
+        if (tipoCambioVenta <= 0) {
+            throw new IllegalArgumentException("El tipo de cambio debe ser mayor que cero");
+        }
+        this.moneda = MONEDA_DOLARES;
+        this.tipoCambio = tipoCambioVenta;
+    }
+
+    public String getMoneda() {
+        return moneda;
+    }
+
+    public double getTipoCambio() {
+        return tipoCambio;
+    }
+
+    /**
+     * Total expresado en la moneda del documento: en colones es el mismo
+     * calcularTotal(); en dólares se divide entre el tipo de cambio y se
+     * redondea a dos decimales.
+     */
+    public double getTotalEnMoneda() {
+        return Math.round((calcularTotal() / tipoCambio) * 100.0) / 100.0;
+    }
+
+    public String getConsecutivoCentral() {
+        return consecutivoCentral;
+    }
+
+    public void registrarConsecutivoCentral(String consecutivo) {
+        this.consecutivoCentral = consecutivo;
     }
 
     /**

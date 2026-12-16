@@ -1,6 +1,9 @@
 package sifac.comun.datos;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import sifac.comun.entidades.Producto;
 
@@ -24,5 +27,12 @@ public class RepositorioProductosMemoria implements RepositorioProductos {
     @Override
     public Producto buscarPorCodigo(String codigo) {
         return productos.get(codigo);
+    }
+
+    @Override
+    public List<Producto> listar() {
+        List<Producto> lista = new ArrayList<>(productos.values());
+        lista.sort(Comparator.comparing(Producto::getCodigo));
+        return lista;
     }
 }
