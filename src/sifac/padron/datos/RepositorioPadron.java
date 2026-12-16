@@ -19,11 +19,8 @@ public class RepositorioPadron {
     private List<Elector> electores = new ArrayList<>();
     private Map<String, Distrito> distritos = new HashMap<>();
 
-    // Ruta alternativa configurada con tu carpeta local
-    private static final String RUTA_ALTERNATIVA_PADRON
-            = "C:\\Users\\ASUS\\OneDrive\\Desktop\\Programacion 3\\sifac_andres\\padron_completo\\PADRON_COMPLETO.txt";
-    private static final String RUTA_ALTERNATIVA_DISTELEC
-            = "C:\\Users\\ASUS\\OneDrive\\Desktop\\Programacion 3\\sifac_andres\\padron_completo\\distelec.txt";
+    // Auditoria S13: se eliminaron las rutas absolutas de una carpeta personal.
+    // Las rutas llegan como argumentos de ServidorConcurrente.
 
     public void cargar(String rutaPadron, String rutaDistelec) throws IOException {
         electores.clear();
@@ -34,9 +31,6 @@ public class RepositorioPadron {
         cargarDistritosBase();
 
         File archivoDist = new File(rutaDistelec);
-        if (!archivoDist.exists()) {
-            archivoDist = new File(RUTA_ALTERNATIVA_DISTELEC);
-        }
         if (archivoDist.exists()) {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(archivoDist), charsetTSE))) {
                 String linea;
@@ -55,9 +49,6 @@ public class RepositorioPadron {
 
         // 2. Determinar cuál archivo de padrón abrir
         File archivoPadron = new File(rutaPadron);
-        if (!archivoPadron.exists()) {
-            archivoPadron = new File(RUTA_ALTERNATIVA_PADRON);
-        }
 
         if (archivoPadron.exists()) {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(archivoPadron), charsetTSE))) {

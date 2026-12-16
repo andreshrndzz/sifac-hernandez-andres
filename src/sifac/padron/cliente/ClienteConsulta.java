@@ -11,7 +11,7 @@ public class ClienteConsulta {
 
     public static void consultar(String etiqueta, int puerto, String... cedulas) {
         long inicio = System.currentTimeMillis();
-        try (Socket socket = new Socket("localhost", puerto); PrintWriter out = new PrintWriter(socket.getOutputStream(), true); BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+        try (Socket socket = new Socket("localhost", puerto); PrintWriter out = new PrintWriter(socket.getOutputStream(), true, java.nio.charset.StandardCharsets.UTF_8); BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
 
             for (String cedula : cedulas) {
                 out.println(cedula);

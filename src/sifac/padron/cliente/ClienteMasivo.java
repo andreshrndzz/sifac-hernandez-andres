@@ -49,7 +49,7 @@ public class ClienteMasivo {
         public void run() {
             this.nombreHilo = Thread.currentThread().getName();
             long t0 = System.currentTimeMillis();
-            try (Socket socket = new Socket(HOST, puerto); PrintWriter out = new PrintWriter(socket.getOutputStream(), true); BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+            try (Socket socket = new Socket(HOST, puerto); PrintWriter out = new PrintWriter(socket.getOutputStream(), true, java.nio.charset.StandardCharsets.UTF_8); BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
 
                 for (String cedula : sublista) {
                     out.println(cedula);

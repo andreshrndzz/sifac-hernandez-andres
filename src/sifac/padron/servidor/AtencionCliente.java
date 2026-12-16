@@ -28,6 +28,9 @@ public class AtencionCliente implements Runnable {
              PrintWriter out = new PrintWriter(
                 new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)) {
 
+            // Auditoria S13: un cliente que se conecta y no escribe ya no retiene
+            // el hilo para siempre: a los 60 s readLine lanza SocketTimeoutException.
+            socket.setSoTimeout(60_000);
             System.out.println("[" + yo + "] atendiendo");
             String cedula;
             while ((cedula = in.readLine()) != null) {

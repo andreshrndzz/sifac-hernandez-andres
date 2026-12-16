@@ -15,21 +15,30 @@ public class ServidorSecuencial {
         System.out.println("[servidor] padron cargado: "
                 + repo.cantidad() + " electores");
 
-        ServerSocket servidor = new ServerSocket(PUERTO);
-        System.out.println("[servidor] escuchando en el puerto " + PUERTO);
-
-        while (true) {
-            Socket s = servidor.accept(); // AQUI SE BLOQUEA
-            System.out.println("[servidor] conectado " + s.getPort());
-            atender(s, repo); // y aqui se queda
-            System.out.println("[servidor] desconectado " + s.getPort());
+        try (ServerSocket servidor = new ServerSocket(PUERTO)) {
+            System.out.println("[servidor] escuchando en el puerto " + PUERTO);
+            while (true) {
+                Socket s = servidor.accept(); // AQUI SE BLOQUEA
+                System.out.println("[servidor] conectado " + s.getPort());
+                atender(s, repo); // y aqui se queda
+                System.out.println("[servidor] desconectado " + s.getPort());
+            }
         }
     }
 
-    static void atender(Socket s, RepositorioPadron repo) throws Exception {
-        BufferedReader in = new BufferedReader(
-                new InputStreamReader(s.getInputStream()));
-        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+    // Auditoria S13: socket y flujos en try-with-resources (antes s.close() no
+    // se ejecutaba si readLine lanzaba excepcion) y UTF-8 explicito.
+    static void atender(Socket socket, RepositorioPadron repo) throws Exception {
+        try (Socket s = socket;
+                BufferedReader in = new BufferedReader(
+                        new InputStreamReader(s.getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
+                PrintWriter out = new PrintWriter(
+                        new OutputStreamWriter(s.getOutputStream(), java.nio.charset.StandardCharsets.UTF_8), true)) {
+            atenderConsultas(in, out, repo);
+        }
+    }
+
+    private static void atenderConsultas(BufferedReader in, PrintWriter out, RepositorioPadron repo) throws Exception {
         String cedula;
         while ((cedula = in.readLine()) != null) {
             if (cedula.equals("SALIR")) break;
@@ -39,6 +48,5 @@ public class ServidorSecuencial {
                     : "OK|" + e.getCedula() + "|" + e.getNombreCompleto()
                     + "|" + repo.ubicacionDe(e) + "|junta " + e.getJunta());
         }
-        s.close();
     }
 }
