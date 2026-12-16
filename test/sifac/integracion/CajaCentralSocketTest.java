@@ -229,4 +229,28 @@ public class CajaCentralSocketTest {
         assertEquals(1, abiertas.get());
         assertEquals(0, servidor.getConexionesActivas());
     }
+
+    @Test
+    public void lineaGiganteCortaLaConexionSinTumbarAlCentral() throws Exception {
+        try (Socket s = new Socket("localhost", puerto)) {
+            s.setSoTimeout(3000);
+            java.io.OutputStream out = s.getOutputStream();
+            byte[] basura = new byte[20_000];
+            java.util.Arrays.fill(basura, (byte) 'A');
+            try {
+                out.write(basura);
+                out.flush();
+            } catch (java.io.IOException cortada) {
+                // el central puede cerrar mientras aún se escribe
+            }
+            int leido;
+            try {
+                leido = s.getInputStream().read();
+            } catch (java.io.IOException reiniciada) {
+                leido = -1;
+            }
+            assertEquals("El central cierra la conexion", -1, leido);
+        }
+        assertTrue("El central sigue atendiendo", new EnvioCentralSocket("localhost", puerto, "C1").estaDisponible());
+    }
 }

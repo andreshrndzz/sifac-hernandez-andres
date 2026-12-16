@@ -199,7 +199,7 @@ numeración local vuelve a `FC-001` sin chocar con la del turno anterior.
 
 * **NetBeans:** *Test Project* (Alt+F6). **Terminal:** `ant test` (usa
   `lib/junit-platform-console-standalone-1.14.4.jar`).
-* Resultado esperado: **79 pruebas, 0 fallos**.
+* Resultado esperado: **80 pruebas, 0 fallos**.
 
 | Clase de prueba | Qué cubre |
 |-----------------|-----------|

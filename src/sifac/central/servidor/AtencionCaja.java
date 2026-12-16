@@ -21,6 +21,8 @@ import sifac.comun.entidades.ConfirmacionEnvio;
 public class AtencionCaja implements Runnable {
 
     private static final int INACTIVIDAD_MS = 60_000;
+    /** Ningún mensaje legítimo se acerca a este tamaño; evita agotar memoria con una línea infinita. */
+    static final int LARGO_MAXIMO_LINEA = 8 * 1024;
 
     private final Socket socket;
     private final ServicioCentral servicio;
@@ -46,7 +48,7 @@ public class AtencionCaja implements Runnable {
                         new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8))) {
             s.setSoTimeout(INACTIVIDAD_MS);
             String linea;
-            while ((linea = entrada.readLine()) != null) {
+            while ((linea = leerLineaLimitada(entrada)) != null) {
                 linea = linea.trim();
                 if (linea.equals(ProtocoloCentral.SALIR)) {
                     break;
@@ -64,6 +66,27 @@ public class AtencionCaja implements Runnable {
             alTerminar.run();
             ServidorCentral.log(yo, "conexion cerrada (" + origen + ")");
         }
+    }
+
+    /**
+     * Como readLine, pero corta la conexión si la línea supera LARGO_MAXIMO_LINEA
+     * caracteres (readLine acumularía sin límite hasta encontrar un salto de línea).
+     */
+    static String leerLineaLimitada(BufferedReader entrada) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        int c;
+        while ((c = entrada.read()) != -1) {
+            if (c == '\n') {
+                return sb.toString();
+            }
+            if (c != '\r') {
+                if (sb.length() >= LARGO_MAXIMO_LINEA) {
+                    throw new IOException("linea de mas de " + LARGO_MAXIMO_LINEA + " caracteres");
+                }
+                sb.append((char) c);
+            }
+        }
+        return sb.length() == 0 ? null : sb.toString();
     }
 
     private String responder(String linea, String yo) {

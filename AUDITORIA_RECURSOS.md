@@ -45,6 +45,7 @@ conexión y de lectura, para que un servicio caído no congele la caja.
 | H7 | `CentralDemo` (laboratorio S11) guardaba en un `HashMap` estático y no tenía apagado. | Sin persistencia ni cierre ordenado. | Reemplazado por `ServidorCentral` + `RepositorioDocumentosArchivo`. | Servidor Central |
 | H8 | `ConsolaCaja` cerraba el `Scanner` solo si el menú terminaba normalmente. | Recurso abierto ante una excepción no controlada. | `try-with-resources` en `main`. | Caja en red |
 | H9 | El consumidor de la cola dormía con `Thread.sleep(300)` y `detenerProcesadorEnvio` esperaba solo 3 s. | Al cerrar con el central caído el hilo podía quedar vivo. | Pausa con `wait(ms)` sobre el monitor de la cola (la despierta `cerrar()`); `join` + `interrupt` como último recurso. | Caja en red |
+| H11 | `AtencionCaja` leía con `readLine()`, que acumula sin límite hasta encontrar un salto de línea. | Una conexión que envía una línea infinita agota la memoria del central. | `leerLineaLimitada` corta la conexión pasados 8 KB; el protocolo rechaza documentos de más de 200 líneas. Prueba: `lineaGiganteCortaLaConexionSinTumbarAlCentral`. | Límite de tamaño |
 | H10 | `Producto.reponerExistencias` sumaba sin control de desborde. | Una cantidad enorme vuelve negativo el inventario. | `Math.addExact` + límite de 100 000 unidades por línea en el protocolo. | Caja en red |
 
 ## 3. Cómo se verificó

@@ -38,6 +38,8 @@ public final class ProtocoloCentral {
     private static final int CAMPOS_DOCUMENTO = 10;
     /** Límite de negocio por línea: evita cantidades absurdas o desbordes del inventario. */
     public static final int CANTIDAD_MAXIMA_POR_LINEA = 100_000;
+    /** Límite de líneas de detalle por documento. */
+    public static final int LINEAS_MAXIMAS = 200;
 
     private ProtocoloCentral() {
     }
@@ -114,7 +116,11 @@ public final class ProtocoloCentral {
         if (p[9].trim().isEmpty()) {
             throw new IllegalArgumentException("El documento no trae lineas");
         }
-        for (String parte : p[9].split(";")) {
+        String[] partes = p[9].split(";");
+        if (partes.length > LINEAS_MAXIMAS) {
+            throw new IllegalArgumentException("El documento supera " + LINEAS_MAXIMAS + " lineas");
+        }
+        for (String parte : partes) {
             String[] cc = parte.split("\\*");
             if (cc.length != 2 || cc[0].trim().isEmpty()) {
                 throw new IllegalArgumentException("Linea mal formada: " + parte);

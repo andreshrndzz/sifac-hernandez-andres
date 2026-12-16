@@ -144,6 +144,6 @@ Documentos previos cargados de ...\datos\central_documentos.txt: 85 (ultimo cons
 
 ## Pruebas automáticas
 
-`ant test` (o *Test Project* en NetBeans): **79 pruebas, 0 fallos**. Entre ellas, las de
+`ant test` (o *Test Project* en NetBeans): **80 pruebas, 0 fallos**. Entre ellas, las de
 red levantan un `ServidorCentral` real en un puerto libre (`CajaCentralSocketTest`) y
 un padrón de ensayo (`RepositorioClientesConRespaldoTest`).
