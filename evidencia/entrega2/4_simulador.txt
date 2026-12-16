@@ -1,0 +1,12 @@
+=== SIMULADOR: 5 cajas x 20 documentos de 1 unidad de PNT-03 (stock en el central: 80) ===
+Caja SIM1: aceptados 15 | rechazados  5 | primeros consecutivos [CEN-000007, CEN-000014, CEN-000018, CEN-000026]
+Caja SIM2: aceptados 16 | rechazados  4 | primeros consecutivos [CEN-000005, CEN-000010, CEN-000015, CEN-000019]
+Caja SIM3: aceptados 18 | rechazados  2 | primeros consecutivos [CEN-000006, CEN-000008, CEN-000013, CEN-000020]
+Caja SIM4: aceptados 14 | rechazados  6 | primeros consecutivos [CEN-000011, CEN-000017, CEN-000021, CEN-000029]
+Caja SIM5: aceptados 17 | rechazados  3 | primeros consecutivos [CEN-000004, CEN-000009, CEN-000012, CEN-000016]
+-----------------------------------------------------------------
+Tiempo total: 116 ms
+Aceptados: 80 | Rechazados por stock: 20 | Pendientes: 0
+Consecutivos distintos: 80 (debe ser igual a aceptados)
+Stock en el central: 80 -> 0 (debe bajar exactamente 80)
+RESULTADO: CONSISTENTE

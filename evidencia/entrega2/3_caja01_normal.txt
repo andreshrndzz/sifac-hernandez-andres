@@ -1,0 +1,328 @@
+Padron: localhost:5051 | Central: localhost:5052
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: Forma de pago (CONTADO/CREDITO): CLIENTE | 104560789 | BRYAN ALEJANDRO VEGA RONDON
+Documento abierto: FC-001 (FacturaContado) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 0.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:  100
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 10 x Tubo PVC 1/2 (stock local: 90)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 10000.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:   90
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 2 x Cemento gris 50kg (stock local: 198)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 25000.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Ultima linea eliminada y su efecto en el inventario revertido.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 10000.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:   90
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 1 x Cemento gris 50kg (stock local: 199)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 17500.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento FC-001 facturado en dolares. Tipo de cambio de venta: 445.11 (2026-12-15)
+Total actual: CRC 18786.25 = USD 42.21
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | USD | Subtotal: 17500.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON
+   Total: CRC 18786.25  (USD 42.21)
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: CLIENTE | 112340567 | MARIA JOSE JIMENEZ ROJAS
+Documento abierto: NC-001 (NotaCredito) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: NC-001 | 2026-12-15 | MARIA JOSE JIMENEZ ROJAS | CRC | Subtotal: 0.00
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  199
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:   90
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 3 x Tubo PVC 1/2 (stock local: 93)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: NC-001 | 2026-12-15 | MARIA JOSE JIMENEZ ROJAS | CRC | Subtotal: 3000.00
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: NC-001 | 2026-12-15 | MARIA JOSE JIMENEZ ROJAS
+   Total: CRC -3390.00
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: Dias de vigencia (ej. 15): CLIENTE | 203450678 | CARLOS MORA VARGAS
+Documento abierto: PRO-001 (Proforma) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: PRO-001 | 2026-12-15 | CARLOS MORA VARGAS | CRC | Subtotal: 0.00
+Envio: 0 en cola | 2 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  199
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:   93
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 500 x Pintura latex blanca 1gal (stock local: 80)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: PRO-001 | 2026-12-15 | CARLOS MORA VARGAS | CRC | Subtotal: 6000000.00
+Envio: 0 en cola | 2 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: PRO-001 | 2026-12-15 | CARLOS MORA VARGAS
+   Total: CRC 6780000.00
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 2 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- CIERRE DE CAJA DEL DIA (CAJA-01) ---
+FC-001    FacturaContado      18786.25 | CEN-000001  | ENVIADO
+NC-001    NotaCredito         -3390.00 | CEN-000002  | ENVIADO
+PRO-001   Proforma          6780000.00 | CEN-000003  | ENVIADO
+Cierre de caja total (sin rechazados): CRC 6795396.25
+Cola de envio (FIFO): 0 pendientes -> (ninguno)
+Confirmados: 3 | Rechazados: 0 | Intentos sin conexion: 0
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 3 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- DOCUMENTOS ORDENADOS POR MONTO (MENOR A MAYOR) ---
+   [0] NC-001    NotaCredito     Total:     -3390.00 | Cliente: MARIA JOSE JIMENEZ ROJAS
+   [1] FC-001    FacturaContado  Total:     18786.25 | Cliente: BRYAN ALEJANDRO VEGA RONDON
+   [2] PRO-001   Proforma        Total:   6780000.00 | Cliente: CARLOS MORA VARGAS
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 3 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Numero del documento (ej. FC-001, FCR-001, NC-001, PRO-001): DOCUMENTO ENCONTRADO (busqueda binaria):
+Documento: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON (FacturaContado)
+   - PVC-050  Tubo PVC 1/2                     10 x   1000.00 =    10000.00
+   - CEM-01   Cemento gris 50kg                 1 x   7500.00 =     7500.00
+Subtotal: 17500.00 | Total: CRC 18786.25
+Total en dolares: USD 42.21 (tipo de cambio de venta 445.11)
+Consecutivo del central: CEN-000001
+Historial de estados (lista enlazada propia):
+   [ABIERTO @ 2026-12-15 18:39:33]
+   [CERRADO @ 2026-12-15 18:39:34]
+   [PENDIENTE_ENVIO @ 2026-12-15 18:39:34]
+   [ENVIADO @ 2026-12-15 18:39:34]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183931)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 3 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cerrando la caja: se espera a que el hilo envie los documentos pendientes...
+Resumen -> Producidos: 3 | Confirmados: 3 | Rechazados: 0 | Pendientes: 0
+Sesion finalizada.

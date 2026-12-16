@@ -36,7 +36,7 @@ public final class ConfiguracionCaja {
         this.hostCentral = hostCentral;
         this.puertoCentral = puertoCentral;
         this.tokenBccr = tokenBccr;
-        this.cacheClientes = Path.of("datos", idCaja + "_clientes_cache.txt");
+        this.cacheClientes = Path.of("datos", "clientes_cache.txt"); // compartido por las cajas de esta maquina
         this.cacheTipoCambio = Path.of("datos", "tipo_cambio_cache.txt");
     }
 

@@ -1,0 +1,150 @@
+  >>> AVISO: no hay token del BCCR (BCCR_TOKEN o config/bccr.properties); se usara el ultimo tipo de cambio guardado, si existe.
+Padron: localhost:5051 | Central: localhost:5052
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: Forma de pago (CONTADO/CREDITO):   >>> AVISO: Padron no disponible (Padron no disponible en localhost:5051 (Connection refused: getsockopt)). Se usa el ultimo nombre conocido para 104560789.
+CLIENTE | 104560789 | BRYAN ALEJANDRO VEGA RONDON
+Documento abierto: FC-001 (FacturaContado) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 0.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:  100
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 2 x Clavos 2 pulgadas (1kg) (stock local: 498)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 3000.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion:   >>> AVISO: El BCCR no respondio (No hay token del BCCR configurado (variable BCCR_TOKEN)). Se usa el ultimo tipo de cambio conocido: 2026-12-15 compra 438.78 venta 445.11
+Documento FC-001 facturado en dolares. Tipo de cambio de venta: 445.11 (2026-12-15)
+Total actual: CRC 3220.50 = USD 7.24
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | USD | Subtotal: 3000.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON
+   Total: CRC 3220.50  (USD 7.24)
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: Forma de pago (CONTADO/CREDITO):   >>> AVISO: Padron no disponible (Padron no disponible en localhost:5051 (Connection refused: getsockopt)) y la cedula 305670123 no esta en el cache. Se continua con el nombre pendiente.
+CLIENTE | 305670123 | (NOMBRE PENDIENTE - PADRON NO DISPONIBLE)
+Documento abierto: FCR-001 (FacturaCredito) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: FCR-001 | 2026-12-15 | (NOMBRE PENDIENTE - PADRON NO DISPONIBLE) | CRC | Subtotal: 0.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  498
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:  100
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 1 x Clavos 2 pulgadas (1kg) (stock local: 497)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: FCR-001 | 2026-12-15 | (NOMBRE PENDIENTE - PADRON NO DISPONIBLE) | CRC | Subtotal: 1500.00
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: FCR-001 | 2026-12-15 | (NOMBRE PENDIENTE - PADRON NO DISPONIBLE)
+   Total: CRC 1728.90
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-01   (Central localhost:5052 como CAJA-01@20261215-183939)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cerrando la caja: se espera a que el hilo envie los documentos pendientes...
+Resumen -> Producidos: 2 | Confirmados: 2 | Rechazados: 0 | Pendientes: 0
+Sesion finalizada.

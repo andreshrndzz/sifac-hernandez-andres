@@ -1,0 +1,7 @@
+==================== SIFAC - SERVIDOR CENTRAL ====================
+Documentos previos cargados de C:\CLAUDE_PROYECTS\programacion3\sifac_andres\datos\central_documentos.txt: 85 (ultimo consecutivo 85)
+Comandos: [D] documentos  [I] inventario  [E] estado  [S] salir
+[18:39:49.069][central] escuchando en el puerto 5052
+[18:39:50.076][caja-conexion-1] conexion abierta desde /127.0.0.1:54580
+[18:39:50.103][caja-conexion-1] CAJA-02@20261215-183942/FC-001 (FacturaContado) -> ACEPTADO CEN-000086
+[18:39:50.109][caja-conexion-1] conexion cerrada (/127.0.0.1:54580)

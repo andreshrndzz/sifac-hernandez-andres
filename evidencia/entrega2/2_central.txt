@@ -1,0 +1,325 @@
+==================== SIFAC - SERVIDOR CENTRAL ====================
+Documentos previos cargados de C:\CLAUDE_PROYECTS\programacion3\sifac_andres\datos\central_documentos.txt: 0 (ultimo consecutivo 0)
+Comandos: [D] documentos  [I] inventario  [E] estado  [S] salir
+[18:39:28.427][central] escuchando en el puerto 5052
+[18:39:34.461][caja-conexion-1] conexion abierta desde /127.0.0.1:54048
+[18:39:34.504][caja-conexion-1] CAJA-01@20261215-183931/FC-001 (FacturaContado) -> ACEPTADO CEN-000001
+[18:39:34.510][caja-conexion-1] conexion cerrada (/127.0.0.1:54048)
+[18:39:35.979][caja-conexion-2] conexion abierta desde /127.0.0.1:54050
+[18:39:35.984][caja-conexion-2] CAJA-01@20261215-183931/NC-001 (NotaCredito) -> ACEPTADO CEN-000002
+[18:39:35.985][caja-conexion-2] conexion cerrada (/127.0.0.1:54050)
+[18:39:37.496][caja-conexion-3] conexion abierta desde /127.0.0.1:54051
+[18:39:37.498][caja-conexion-3] CAJA-01@20261215-183931/PRO-001 (Proforma) -> ACEPTADO CEN-000003
+[18:39:37.499][caja-conexion-3] conexion cerrada (/127.0.0.1:54051)
+[18:39:37.767][caja-conexion-4] conexion abierta desde /127.0.0.1:54052
+[18:39:37.770][caja-conexion-4] conexion cerrada (/127.0.0.1:54052)
+[18:39:37.775][caja-conexion-5] conexion abierta desde /127.0.0.1:54053
+[18:39:37.778][caja-conexion-5] conexion cerrada (/127.0.0.1:54053)
+[18:39:37.847][caja-conexion-6] conexion abierta desde /127.0.0.1:54055
+[18:39:37.848][caja-conexion-8] conexion abierta desde /127.0.0.1:54056
+[18:39:37.848][caja-conexion-7] conexion abierta desde /127.0.0.1:54054
+[18:39:37.848][caja-conexion-9] conexion abierta desde /127.0.0.1:54057
+[18:39:37.848][caja-conexion-10] conexion abierta desde /127.0.0.1:54058
+[18:39:37.849][caja-conexion-6] SIM5@77778/FC-001 (FacturaContado) -> ACEPTADO CEN-000004
+[18:39:37.849][caja-conexion-6] conexion cerrada (/127.0.0.1:54055)
+[18:39:37.849][caja-conexion-9] SIM2@77778/FC-001 (FacturaContado) -> ACEPTADO CEN-000005
+[18:39:37.850][caja-conexion-9] conexion cerrada (/127.0.0.1:54057)
+[18:39:37.850][caja-conexion-7] SIM3@77778/FC-001 (FacturaContado) -> ACEPTADO CEN-000006
+[18:39:37.851][caja-conexion-7] conexion cerrada (/127.0.0.1:54054)
+[18:39:37.852][caja-conexion-11] conexion abierta desde /127.0.0.1:54059
+[18:39:37.852][caja-conexion-12] conexion abierta desde /127.0.0.1:54060
+[18:39:37.852][caja-conexion-13] conexion abierta desde /127.0.0.1:54061
+[18:39:37.855][caja-conexion-8] SIM1@77778/FC-001 (FacturaContado) -> ACEPTADO CEN-000007
+[18:39:37.855][caja-conexion-8] conexion cerrada (/127.0.0.1:54056)
+[18:39:37.856][caja-conexion-13] SIM3@77778/FC-002 (FacturaContado) -> ACEPTADO CEN-000008
+[18:39:37.856][caja-conexion-12] SIM5@77778/FC-002 (FacturaContado) -> ACEPTADO CEN-000009
+[18:39:37.856][caja-conexion-13] conexion cerrada (/127.0.0.1:54061)
+[18:39:37.857][caja-conexion-12] conexion cerrada (/127.0.0.1:54060)
+[18:39:37.857][caja-conexion-14] conexion abierta desde /127.0.0.1:54062
+[18:39:37.857][caja-conexion-11] SIM2@77778/FC-002 (FacturaContado) -> ACEPTADO CEN-000010
+[18:39:37.857][caja-conexion-15] conexion abierta desde /127.0.0.1:54063
+[18:39:37.857][caja-conexion-11] conexion cerrada (/127.0.0.1:54059)
+[18:39:37.858][caja-conexion-16] conexion abierta desde /127.0.0.1:54064
+[18:39:37.858][caja-conexion-10] SIM4@77778/FC-001 (FacturaContado) -> ACEPTADO CEN-000011
+[18:39:37.859][caja-conexion-16] SIM5@77778/FC-003 (FacturaContado) -> ACEPTADO CEN-000012
+[18:39:37.859][caja-conexion-10] conexion cerrada (/127.0.0.1:54058)
+[18:39:37.859][caja-conexion-17] conexion abierta desde /127.0.0.1:54065
+[18:39:37.859][caja-conexion-16] conexion cerrada (/127.0.0.1:54064)
+[18:39:37.859][caja-conexion-15] SIM3@77778/FC-003 (FacturaContado) -> ACEPTADO CEN-000013
+[18:39:37.860][caja-conexion-18] conexion abierta desde /127.0.0.1:54066
+[18:39:37.860][caja-conexion-15] conexion cerrada (/127.0.0.1:54063)
+[18:39:37.860][caja-conexion-14] SIM1@77778/FC-002 (FacturaContado) -> ACEPTADO CEN-000014
+[18:39:37.860][caja-conexion-19] conexion abierta desde /127.0.0.1:54067
+[18:39:37.861][caja-conexion-14] conexion cerrada (/127.0.0.1:54062)
+[18:39:37.861][caja-conexion-17] SIM2@77778/FC-003 (FacturaContado) -> ACEPTADO CEN-000015
+[18:39:37.861][caja-conexion-20] conexion abierta desde /127.0.0.1:54068
+[18:39:37.861][caja-conexion-17] conexion cerrada (/127.0.0.1:54065)
+[18:39:37.862][caja-conexion-19] SIM5@77778/FC-004 (FacturaContado) -> ACEPTADO CEN-000016
+[18:39:37.862][caja-conexion-19] conexion cerrada (/127.0.0.1:54067)
+[18:39:37.862][caja-conexion-21] conexion abierta desde /127.0.0.1:54069
+[18:39:37.862][caja-conexion-22] conexion abierta desde /127.0.0.1:54070
+[18:39:37.863][caja-conexion-18] SIM4@77778/FC-002 (FacturaContado) -> ACEPTADO CEN-000017
+[18:39:37.863][caja-conexion-23] conexion abierta desde /127.0.0.1:54071
+[18:39:37.863][caja-conexion-18] conexion cerrada (/127.0.0.1:54066)
+[18:39:37.863][caja-conexion-21] SIM1@77778/FC-003 (FacturaContado) -> ACEPTADO CEN-000018
+[18:39:37.864][caja-conexion-21] conexion cerrada (/127.0.0.1:54069)
+[18:39:37.864][caja-conexion-24] conexion abierta desde /127.0.0.1:54072
+[18:39:37.864][caja-conexion-22] SIM2@77778/FC-004 (FacturaContado) -> ACEPTADO CEN-000019
+[18:39:37.865][caja-conexion-20] SIM3@77778/FC-004 (FacturaContado) -> ACEPTADO CEN-000020
+[18:39:37.865][caja-conexion-22] conexion cerrada (/127.0.0.1:54070)
+[18:39:37.865][caja-conexion-20] conexion cerrada (/127.0.0.1:54068)
+[18:39:37.865][caja-conexion-25] conexion abierta desde /127.0.0.1:54073
+[18:39:37.866][caja-conexion-26] conexion abierta desde /127.0.0.1:54074
+[18:39:37.866][caja-conexion-24] SIM4@77778/FC-003 (FacturaContado) -> ACEPTADO CEN-000021
+[18:39:37.866][caja-conexion-27] conexion abierta desde /127.0.0.1:54075
+[18:39:37.867][caja-conexion-24] conexion cerrada (/127.0.0.1:54072)
+[18:39:37.867][caja-conexion-23] SIM5@77778/FC-005 (FacturaContado) -> ACEPTADO CEN-000022
+[18:39:37.867][caja-conexion-23] conexion cerrada (/127.0.0.1:54071)
+[18:39:37.867][caja-conexion-27] SIM3@77778/FC-005 (FacturaContado) -> ACEPTADO CEN-000023
+[18:39:37.868][caja-conexion-28] conexion abierta desde /127.0.0.1:54076
+[18:39:37.868][caja-conexion-27] conexion cerrada (/127.0.0.1:54075)
+[18:39:37.868][caja-conexion-29] conexion abierta desde /127.0.0.1:54077
+[18:39:37.868][caja-conexion-26] SIM2@77778/FC-005 (FacturaContado) -> ACEPTADO CEN-000024
+[18:39:37.869][caja-conexion-26] conexion cerrada (/127.0.0.1:54074)
+[18:39:37.869][caja-conexion-30] conexion abierta desde /127.0.0.1:54078
+[18:39:37.869][caja-conexion-29] SIM5@77778/FC-006 (FacturaContado) -> ACEPTADO CEN-000025
+[18:39:37.870][caja-conexion-29] conexion cerrada (/127.0.0.1:54077)
+[18:39:37.870][caja-conexion-31] conexion abierta desde /127.0.0.1:54079
+[18:39:37.870][caja-conexion-25] SIM1@77778/FC-004 (FacturaContado) -> ACEPTADO CEN-000026
+[18:39:37.870][caja-conexion-25] conexion cerrada (/127.0.0.1:54073)
+[18:39:37.871][caja-conexion-32] conexion abierta desde /127.0.0.1:54080
+[18:39:37.871][caja-conexion-31] SIM2@77778/FC-006 (FacturaContado) -> ACEPTADO CEN-000027
+[18:39:37.871][caja-conexion-31] conexion cerrada (/127.0.0.1:54079)
+[18:39:37.871][caja-conexion-30] SIM3@77778/FC-006 (FacturaContado) -> ACEPTADO CEN-000028
+[18:39:37.871][caja-conexion-33] conexion abierta desde /127.0.0.1:54081
+[18:39:37.872][caja-conexion-30] conexion cerrada (/127.0.0.1:54078)
+[18:39:37.872][caja-conexion-28] SIM4@77778/FC-004 (FacturaContado) -> ACEPTADO CEN-000029
+[18:39:37.872][caja-conexion-28] conexion cerrada (/127.0.0.1:54076)
+[18:39:37.872][caja-conexion-34] conexion abierta desde /127.0.0.1:54082
+[18:39:37.872][caja-conexion-33] SIM1@77778/FC-005 (FacturaContado) -> ACEPTADO CEN-000030
+[18:39:37.873][caja-conexion-35] conexion abierta desde /127.0.0.1:54083
+[18:39:37.873][caja-conexion-33] conexion cerrada (/127.0.0.1:54081)
+[18:39:37.873][caja-conexion-32] SIM5@77778/FC-007 (FacturaContado) -> ACEPTADO CEN-000031
+[18:39:37.873][caja-conexion-36] conexion abierta desde /127.0.0.1:54084
+[18:39:37.873][caja-conexion-32] conexion cerrada (/127.0.0.1:54080)
+[18:39:37.873][caja-conexion-35] SIM3@77778/FC-007 (FacturaContado) -> ACEPTADO CEN-000032
+[18:39:37.873][caja-conexion-37] conexion abierta desde /127.0.0.1:54085
+[18:39:37.875][caja-conexion-34] SIM2@77778/FC-007 (FacturaContado) -> ACEPTADO CEN-000033
+[18:39:37.875][caja-conexion-35] conexion cerrada (/127.0.0.1:54083)
+[18:39:37.875][caja-conexion-38] conexion abierta desde /127.0.0.1:54086
+[18:39:37.875][caja-conexion-34] conexion cerrada (/127.0.0.1:54082)
+[18:39:37.875][caja-conexion-37] SIM1@77778/FC-006 (FacturaContado) -> ACEPTADO CEN-000034
+[18:39:37.876][caja-conexion-39] conexion abierta desde /127.0.0.1:54087
+[18:39:37.876][caja-conexion-37] conexion cerrada (/127.0.0.1:54085)
+[18:39:37.876][caja-conexion-36] SIM4@77778/FC-005 (FacturaContado) -> ACEPTADO CEN-000035
+[18:39:37.876][caja-conexion-40] conexion abierta desde /127.0.0.1:54088
+[18:39:37.876][caja-conexion-36] conexion cerrada (/127.0.0.1:54084)
+[18:39:37.877][caja-conexion-39] SIM3@77778/FC-008 (FacturaContado) -> ACEPTADO CEN-000036
+[18:39:37.877][caja-conexion-39] conexion cerrada (/127.0.0.1:54087)
+[18:39:37.877][caja-conexion-41] conexion abierta desde /127.0.0.1:54089
+[18:39:37.878][caja-conexion-38] SIM5@77778/FC-008 (FacturaContado) -> ACEPTADO CEN-000037
+[18:39:37.878][caja-conexion-42] conexion abierta desde /127.0.0.1:54090
+[18:39:37.878][caja-conexion-38] conexion cerrada (/127.0.0.1:54086)
+[18:39:37.881][caja-conexion-43] conexion abierta desde /127.0.0.1:54091
+[18:39:37.881][caja-conexion-44] conexion abierta desde /127.0.0.1:54092
+[18:39:37.881][caja-conexion-40] SIM2@77778/FC-008 (FacturaContado) -> ACEPTADO CEN-000038
+[18:39:37.882][caja-conexion-40] conexion cerrada (/127.0.0.1:54088)
+[18:39:37.882][caja-conexion-43] SIM3@77778/FC-009 (FacturaContado) -> ACEPTADO CEN-000039
+[18:39:37.882][caja-conexion-43] conexion cerrada (/127.0.0.1:54091)
+[18:39:37.882][caja-conexion-42] SIM4@77778/FC-006 (FacturaContado) -> ACEPTADO CEN-000040
+[18:39:37.883][caja-conexion-45] conexion abierta desde /127.0.0.1:54093
+[18:39:37.883][caja-conexion-42] conexion cerrada (/127.0.0.1:54090)
+[18:39:37.883][caja-conexion-46] conexion abierta desde /127.0.0.1:54095
+[18:39:37.883][caja-conexion-41] SIM1@77778/FC-007 (FacturaContado) -> ACEPTADO CEN-000041
+[18:39:37.884][caja-conexion-41] conexion cerrada (/127.0.0.1:54089)
+[18:39:37.884][caja-conexion-45] SIM2@77778/FC-009 (FacturaContado) -> ACEPTADO CEN-000042
+[18:39:37.884][caja-conexion-47] conexion abierta desde /127.0.0.1:54096
+[18:39:37.884][caja-conexion-45] conexion cerrada (/127.0.0.1:54093)
+[18:39:37.885][caja-conexion-48] conexion abierta desde /127.0.0.1:54097
+[18:39:37.885][caja-conexion-44] SIM5@77778/FC-009 (FacturaContado) -> ACEPTADO CEN-000043
+[18:39:37.885][caja-conexion-44] conexion cerrada (/127.0.0.1:54092)
+[18:39:37.885][caja-conexion-47] SIM4@77778/FC-007 (FacturaContado) -> ACEPTADO CEN-000044
+[18:39:37.886][caja-conexion-47] conexion cerrada (/127.0.0.1:54096)
+[18:39:37.886][caja-conexion-49] conexion abierta desde /127.0.0.1:54098
+[18:39:37.886][caja-conexion-46] SIM3@77778/FC-010 (FacturaContado) -> ACEPTADO CEN-000045
+[18:39:37.886][caja-conexion-50] conexion abierta desde /127.0.0.1:54099
+[18:39:37.887][caja-conexion-46] conexion cerrada (/127.0.0.1:54095)
+[18:39:37.887][caja-conexion-51] conexion abierta desde /127.0.0.1:54100
+[18:39:37.887][caja-conexion-48] SIM1@77778/FC-008 (FacturaContado) -> ACEPTADO CEN-000046
+[18:39:37.887][caja-conexion-48] conexion cerrada (/127.0.0.1:54097)
+[18:39:37.887][caja-conexion-50] SIM5@77778/FC-010 (FacturaContado) -> ACEPTADO CEN-000047
+[18:39:37.888][caja-conexion-52] conexion abierta desde /127.0.0.1:54101
+[18:39:37.888][caja-conexion-50] conexion cerrada (/127.0.0.1:54099)
+[18:39:37.888][caja-conexion-49] SIM2@77778/FC-010 (FacturaContado) -> ACEPTADO CEN-000048
+[18:39:37.888][caja-conexion-53] conexion abierta desde /127.0.0.1:54102
+[18:39:37.889][caja-conexion-49] conexion cerrada (/127.0.0.1:54098)
+[18:39:37.889][caja-conexion-54] conexion abierta desde /127.0.0.1:54103
+[18:39:37.889][caja-conexion-52] SIM3@77778/FC-011 (FacturaContado) -> ACEPTADO CEN-000049
+[18:39:37.890][caja-conexion-52] conexion cerrada (/127.0.0.1:54101)
+[18:39:37.890][caja-conexion-51] SIM4@77778/FC-008 (FacturaContado) -> ACEPTADO CEN-000050
+[18:39:37.890][caja-conexion-51] conexion cerrada (/127.0.0.1:54100)
+[18:39:37.891][caja-conexion-55] conexion abierta desde /127.0.0.1:54104
+[18:39:37.891][caja-conexion-56] conexion abierta desde /127.0.0.1:54105
+[18:39:37.891][caja-conexion-54] SIM5@77778/FC-011 (FacturaContado) -> ACEPTADO CEN-000051
+[18:39:37.891][caja-conexion-57] conexion abierta desde /127.0.0.1:54106
+[18:39:37.891][caja-conexion-53] SIM1@77778/FC-009 (FacturaContado) -> ACEPTADO CEN-000052
+[18:39:37.892][caja-conexion-54] conexion cerrada (/127.0.0.1:54103)
+[18:39:37.892][caja-conexion-53] conexion cerrada (/127.0.0.1:54102)
+[18:39:37.892][caja-conexion-56] SIM3@77778/FC-012 (FacturaContado) -> ACEPTADO CEN-000053
+[18:39:37.893][caja-conexion-56] conexion cerrada (/127.0.0.1:54105)
+[18:39:37.893][caja-conexion-58] conexion abierta desde /127.0.0.1:54107
+[18:39:37.893][caja-conexion-55] SIM2@77778/FC-011 (FacturaContado) -> ACEPTADO CEN-000054
+[18:39:37.893][caja-conexion-57] SIM4@77778/FC-009 (FacturaContado) -> ACEPTADO CEN-000055
+[18:39:37.893][caja-conexion-55] conexion cerrada (/127.0.0.1:54104)
+[18:39:37.893][caja-conexion-59] conexion abierta desde /127.0.0.1:54108
+[18:39:37.894][caja-conexion-60] conexion abierta desde /127.0.0.1:54109
+[18:39:37.894][caja-conexion-57] conexion cerrada (/127.0.0.1:54106)
+[18:39:37.894][caja-conexion-58] SIM1@77778/FC-010 (FacturaContado) -> ACEPTADO CEN-000056
+[18:39:37.894][caja-conexion-58] conexion cerrada (/127.0.0.1:54107)
+[18:39:37.895][caja-conexion-59] SIM5@77778/FC-012 (FacturaContado) -> ACEPTADO CEN-000057
+[18:39:37.895][caja-conexion-61] conexion abierta desde /127.0.0.1:54111
+[18:39:37.895][caja-conexion-62] conexion abierta desde /127.0.0.1:54110
+[18:39:37.895][caja-conexion-59] conexion cerrada (/127.0.0.1:54108)
+[18:39:37.895][caja-conexion-60] SIM3@77778/FC-013 (FacturaContado) -> ACEPTADO CEN-000058
+[18:39:37.896][caja-conexion-60] conexion cerrada (/127.0.0.1:54109)
+[18:39:37.896][caja-conexion-61] SIM4@77778/FC-010 (FacturaContado) -> ACEPTADO CEN-000059
+[18:39:37.896][caja-conexion-63] conexion abierta desde /127.0.0.1:54112
+[18:39:37.896][caja-conexion-61] conexion cerrada (/127.0.0.1:54111)
+[18:39:37.896][caja-conexion-64] conexion abierta desde /127.0.0.1:54113
+[18:39:37.896][caja-conexion-62] SIM2@77778/FC-012 (FacturaContado) -> ACEPTADO CEN-000060
+[18:39:37.897][caja-conexion-62] conexion cerrada (/127.0.0.1:54110)
+[18:39:37.897][caja-conexion-65] conexion abierta desde /127.0.0.1:54114
+[18:39:37.897][caja-conexion-66] conexion abierta desde /127.0.0.1:54115
+[18:39:37.897][caja-conexion-63] SIM1@77778/FC-011 (FacturaContado) -> ACEPTADO CEN-000061
+[18:39:37.898][caja-conexion-66] SIM4@77778/FC-011 (FacturaContado) -> ACEPTADO CEN-000062
+[18:39:37.898][caja-conexion-63] conexion cerrada (/127.0.0.1:54112)
+[18:39:37.898][caja-conexion-67] conexion abierta desde /127.0.0.1:54116
+[18:39:37.898][caja-conexion-66] conexion cerrada (/127.0.0.1:54115)
+[18:39:37.899][caja-conexion-65] SIM3@77778/FC-014 (FacturaContado) -> ACEPTADO CEN-000063
+[18:39:37.899][caja-conexion-68] conexion abierta desde /127.0.0.1:54117
+[18:39:37.899][caja-conexion-65] conexion cerrada (/127.0.0.1:54114)
+[18:39:37.900][caja-conexion-64] SIM5@77778/FC-013 (FacturaContado) -> ACEPTADO CEN-000064
+[18:39:37.900][caja-conexion-69] conexion abierta desde /127.0.0.1:54118
+[18:39:37.900][caja-conexion-64] conexion cerrada (/127.0.0.1:54113)
+[18:39:37.900][caja-conexion-70] conexion abierta desde /127.0.0.1:54119
+[18:39:37.900][caja-conexion-68] SIM1@77778/FC-012 (FacturaContado) -> ACEPTADO CEN-000065
+[18:39:37.901][caja-conexion-67] SIM2@77778/FC-013 (FacturaContado) -> ACEPTADO CEN-000066
+[18:39:37.901][caja-conexion-68] conexion cerrada (/127.0.0.1:54117)
+[18:39:37.901][caja-conexion-71] conexion abierta desde /127.0.0.1:54121
+[18:39:37.901][caja-conexion-70] SIM3@77778/FC-015 (FacturaContado) -> ACEPTADO CEN-000067
+[18:39:37.901][caja-conexion-67] conexion cerrada (/127.0.0.1:54116)
+[18:39:37.902][caja-conexion-70] conexion cerrada (/127.0.0.1:54119)
+[18:39:37.902][caja-conexion-72] conexion abierta desde /127.0.0.1:54122
+[18:39:37.902][caja-conexion-73] conexion abierta desde /127.0.0.1:54123
+[18:39:37.903][caja-conexion-69] SIM4@77778/FC-012 (FacturaContado) -> ACEPTADO CEN-000068
+[18:39:37.903][caja-conexion-72] SIM1@77778/FC-013 (FacturaContado) -> ACEPTADO CEN-000069
+[18:39:37.903][caja-conexion-74] conexion abierta desde /127.0.0.1:54124
+[18:39:37.903][caja-conexion-69] conexion cerrada (/127.0.0.1:54118)
+[18:39:37.903][caja-conexion-72] conexion cerrada (/127.0.0.1:54122)
+[18:39:37.904][caja-conexion-71] SIM5@77778/FC-014 (FacturaContado) -> ACEPTADO CEN-000070
+[18:39:37.904][caja-conexion-71] conexion cerrada (/127.0.0.1:54121)
+[18:39:37.904][caja-conexion-74] SIM3@77778/FC-016 (FacturaContado) -> ACEPTADO CEN-000071
+[18:39:37.904][caja-conexion-75] conexion abierta desde /127.0.0.1:54125
+[18:39:37.905][caja-conexion-74] conexion cerrada (/127.0.0.1:54124)
+[18:39:37.905][caja-conexion-76] conexion abierta desde /127.0.0.1:54126
+[18:39:37.905][caja-conexion-73] SIM2@77778/FC-014 (FacturaContado) -> ACEPTADO CEN-000072
+[18:39:37.905][caja-conexion-77] conexion abierta desde /127.0.0.1:54127
+[18:39:37.905][caja-conexion-73] conexion cerrada (/127.0.0.1:54123)
+[18:39:37.906][caja-conexion-75] SIM4@77778/FC-013 (FacturaContado) -> ACEPTADO CEN-000073
+[18:39:37.906][caja-conexion-78] conexion abierta desde /127.0.0.1:54128
+[18:39:37.906][caja-conexion-79] conexion abierta desde /127.0.0.1:54129
+[18:39:37.906][caja-conexion-77] SIM5@77778/FC-015 (FacturaContado) -> ACEPTADO CEN-000074
+[18:39:37.906][caja-conexion-75] conexion cerrada (/127.0.0.1:54125)
+[18:39:37.906][caja-conexion-77] conexion cerrada (/127.0.0.1:54127)
+[18:39:37.906][caja-conexion-76] SIM1@77778/FC-014 (FacturaContado) -> ACEPTADO CEN-000075
+[18:39:37.908][caja-conexion-80] conexion abierta desde /127.0.0.1:54130
+[18:39:37.908][caja-conexion-76] conexion cerrada (/127.0.0.1:54126)
+[18:39:37.908][caja-conexion-79] SIM2@77778/FC-015 (FacturaContado) -> ACEPTADO CEN-000076
+[18:39:37.908][caja-conexion-79] conexion cerrada (/127.0.0.1:54129)
+[18:39:37.908][caja-conexion-81] conexion abierta desde /127.0.0.1:54131
+[18:39:37.908][caja-conexion-78] SIM3@77778/FC-017 (FacturaContado) -> ACEPTADO CEN-000077
+[18:39:37.909][caja-conexion-78] conexion cerrada (/127.0.0.1:54128)
+[18:39:37.909][caja-conexion-80] SIM4@77778/FC-014 (FacturaContado) -> ACEPTADO CEN-000078
+[18:39:37.910][caja-conexion-80] conexion cerrada (/127.0.0.1:54130)
+[18:39:37.910][caja-conexion-82] conexion abierta desde /127.0.0.1:54132
+[18:39:37.910][caja-conexion-83] conexion abierta desde /127.0.0.1:54133
+[18:39:37.910][caja-conexion-84] conexion abierta desde /127.0.0.1:54134
+[18:39:37.910][caja-conexion-81] SIM5@77778/FC-016 (FacturaContado) -> ACEPTADO CEN-000079
+[18:39:37.911][caja-conexion-81] conexion cerrada (/127.0.0.1:54131)
+[18:39:37.911][caja-conexion-82] SIM1@77778/FC-015 (FacturaContado) -> ACEPTADO CEN-000080
+[18:39:37.911][caja-conexion-85] conexion abierta desde /127.0.0.1:54135
+[18:39:37.911][caja-conexion-82] conexion cerrada (/127.0.0.1:54132)
+[18:39:37.911][caja-conexion-84] SIM3@77778/FC-018 (FacturaContado) -> ACEPTADO CEN-000081
+[18:39:37.911][caja-conexion-84] conexion cerrada (/127.0.0.1:54134)
+[18:39:37.912][caja-conexion-86] conexion abierta desde /127.0.0.1:54136
+[18:39:37.912][caja-conexion-83] SIM2@77778/FC-016 (FacturaContado) -> ACEPTADO CEN-000082
+[18:39:37.912][caja-conexion-83] conexion cerrada (/127.0.0.1:54133)
+[18:39:37.912][caja-conexion-87] conexion abierta desde /127.0.0.1:54138
+[18:39:37.913][caja-conexion-88] conexion abierta desde /127.0.0.1:54137
+[18:39:37.913][caja-conexion-86] SIM5@77778/FC-017 (FacturaContado) -> ACEPTADO CEN-000083
+[18:39:37.913][caja-conexion-85] SIM4@77778/FC-015 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.913][caja-conexion-88] SIM1@77778/FC-016 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.913][caja-conexion-86] conexion cerrada (/127.0.0.1:54136)
+[18:39:37.913][caja-conexion-87] SIM3@77778/FC-019 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.914][caja-conexion-85] conexion cerrada (/127.0.0.1:54135)
+[18:39:37.914][caja-conexion-87] conexion cerrada (/127.0.0.1:54138)
+[18:39:37.914][caja-conexion-89] conexion abierta desde /127.0.0.1:54139
+[18:39:37.914][caja-conexion-88] conexion cerrada (/127.0.0.1:54137)
+[18:39:37.915][caja-conexion-89] SIM2@77778/FC-017 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.915][caja-conexion-89] conexion cerrada (/127.0.0.1:54139)
+[18:39:37.915][caja-conexion-90] conexion abierta desde /127.0.0.1:54140
+[18:39:37.916][caja-conexion-91] conexion abierta desde /127.0.0.1:54141
+[18:39:37.916][caja-conexion-92] conexion abierta desde /127.0.0.1:54142
+[18:39:37.916][caja-conexion-90] SIM5@77778/FC-018 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.916][caja-conexion-91] SIM3@77778/FC-020 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.916][caja-conexion-92] SIM4@77778/FC-016 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.916][caja-conexion-93] conexion abierta desde /127.0.0.1:54143
+[18:39:37.916][caja-conexion-94] conexion abierta desde /127.0.0.1:54144
+[18:39:37.916][caja-conexion-93] SIM1@77778/FC-017 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.916][caja-conexion-90] conexion cerrada (/127.0.0.1:54140)
+[18:39:37.916][caja-conexion-92] conexion cerrada (/127.0.0.1:54142)
+[18:39:37.916][caja-conexion-91] conexion cerrada (/127.0.0.1:54141)
+[18:39:37.917][caja-conexion-94] SIM2@77778/FC-018 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.917][caja-conexion-93] conexion cerrada (/127.0.0.1:54143)
+[18:39:37.917][caja-conexion-94] conexion cerrada (/127.0.0.1:54144)
+[18:39:37.917][caja-conexion-95] conexion abierta desde /127.0.0.1:54145
+[18:39:37.918][caja-conexion-96] conexion abierta desde /127.0.0.1:54146
+[18:39:37.918][caja-conexion-97] conexion abierta desde /127.0.0.1:54147
+[18:39:37.918][caja-conexion-95] SIM4@77778/FC-017 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.918][caja-conexion-98] conexion abierta desde /127.0.0.1:54148
+[18:39:37.918][caja-conexion-96] SIM1@77778/FC-018 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.918][caja-conexion-97] SIM5@77778/FC-019 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.918][caja-conexion-98] SIM2@77778/FC-019 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.918][caja-conexion-95] conexion cerrada (/127.0.0.1:54145)
+[18:39:37.918][caja-conexion-96] conexion cerrada (/127.0.0.1:54146)
+[18:39:37.918][caja-conexion-97] conexion cerrada (/127.0.0.1:54147)
+[18:39:37.919][caja-conexion-98] conexion cerrada (/127.0.0.1:54148)
+[18:39:37.919][caja-conexion-99] conexion abierta desde /127.0.0.1:54149
+[18:39:37.919][caja-conexion-100] conexion abierta desde /127.0.0.1:54152
+[18:39:37.919][caja-conexion-99] SIM1@77778/FC-019 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.919][caja-conexion-100] SIM2@77778/FC-020 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.919][caja-conexion-101] conexion abierta desde /127.0.0.1:54150
+[18:39:37.919][caja-conexion-102] conexion abierta desde /127.0.0.1:54151
+[18:39:37.919][caja-conexion-100] conexion cerrada (/127.0.0.1:54152)
+[18:39:37.920][caja-conexion-99] conexion cerrada (/127.0.0.1:54149)
+[18:39:37.920][caja-conexion-101] SIM5@77778/FC-020 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.920][caja-conexion-102] SIM4@77778/FC-018 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.920][caja-conexion-101] conexion cerrada (/127.0.0.1:54150)
+[18:39:37.920][caja-conexion-102] conexion cerrada (/127.0.0.1:54151)
+[18:39:37.920][caja-conexion-103] conexion abierta desde /127.0.0.1:54153
+[18:39:37.921][caja-conexion-103] SIM1@77778/FC-020 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.921][caja-conexion-103] conexion cerrada (/127.0.0.1:54153)
+[18:39:37.921][caja-conexion-104] conexion abierta desde /127.0.0.1:54154
+[18:39:37.921][caja-conexion-104] SIM4@77778/FC-019 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.922][caja-conexion-104] conexion cerrada (/127.0.0.1:54154)
+[18:39:37.922][caja-conexion-105] conexion abierta desde /127.0.0.1:54155
+[18:39:37.923][caja-conexion-105] SIM4@77778/FC-020 (FacturaContado) -> RECHAZADO (Existencias insuficientes para PNT-03 (disponibles: 0, solicitadas: 1))
+[18:39:37.923][caja-conexion-105] conexion cerrada (/127.0.0.1:54155)
+[18:39:37.928][caja-conexion-106] conexion abierta desde /127.0.0.1:54156
+[18:39:37.928][caja-conexion-106] conexion cerrada (/127.0.0.1:54156)
+[18:39:39.544][caja-conexion-107] conexion abierta desde /127.0.0.1:54158
+[18:39:39.548][caja-conexion-107] CAJA-01@20261215-183939/FC-001 (FacturaContado) -> ACEPTADO CEN-000084
+[18:39:39.549][caja-conexion-107] conexion cerrada (/127.0.0.1:54158)
+[18:39:39.562][caja-conexion-108] conexion abierta desde /127.0.0.1:54160
+[18:39:39.564][caja-conexion-108] CAJA-01@20261215-183939/FCR-001 (FacturaCredito) -> ACEPTADO CEN-000085
+[18:39:39.565][caja-conexion-108] conexion cerrada (/127.0.0.1:54160)

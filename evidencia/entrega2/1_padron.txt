@@ -1,0 +1,17 @@
+[servidor] padron cargado: 3000 electores
+[servidor] escuchando en el puerto 5051
+[servidor] hilo creado cliente-1 estado NEW
+[servidor] hilo arrancado cliente-1 estado RUNNABLE
+[cliente-1] atendiendo
+[cliente-1] respondio 104560789
+[cliente-1] termino
+[servidor] hilo creado cliente-2 estado NEW
+[servidor] hilo arrancado cliente-2 estado RUNNABLE
+[cliente-2] atendiendo
+[cliente-2] respondio 112340567
+[cliente-2] termino
+[servidor] hilo creado cliente-3 estado NEW
+[servidor] hilo arrancado cliente-3 estado RUNNABLE
+[cliente-3] atendiendo
+[cliente-3] respondio 203450678
+[cliente-3] termino

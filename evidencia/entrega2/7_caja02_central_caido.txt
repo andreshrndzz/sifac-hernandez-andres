@@ -1,0 +1,109 @@
+Padron: localhost:5051 | Central: localhost:5052
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cedula del cliente: Forma de pago (CONTADO/CREDITO):   >>> AVISO: Padron no disponible (Padron no disponible en localhost:5051 (Connection refused: getsockopt)). Se usa el ultimo nombre conocido para 104560789.
+CLIENTE | 104560789 | BRYAN ALEJANDRO VEGA RONDON
+Documento abierto: FC-001 (FacturaContado) [ABIERTO]
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 0.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: 
+--- INVENTARIO LOCAL DE LA CAJA ---
+   CEM-01   | Cemento gris 50kg              | Precio:   7500.00 | Stock:  200
+   CLV-02   | Clavos 2 pulgadas (1kg)        | Precio:   1500.00 | Stock:  500
+   PNT-03   | Pintura latex blanca 1gal      | Precio:  12000.00 | Stock:   80
+   PVC-050  | Tubo PVC 1/2                   | Precio:   1000.00 | Stock:  100
+   TRN-04   | Tornillos galvanizados (100u)  | Precio:   3500.00 | Stock:  300
+Codigo del producto: Cantidad: Linea agregada: 3 x Tornillos galvanizados (100u) (stock local: 297)
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON | CRC | Subtotal: 10500.00
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Documento cerrado: FC-001 | 2026-12-15 | BRYAN ALEJANDRO VEGA RONDON
+   Total: CRC 11271.75
+   Historial: ABIERTO -> CERRADO -> PENDIENTE_ENVIO
+   Encolado: el hilo en segundo plano lo envia al central y espera su confirmacion.
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 0 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cola de envio (FIFO): 1 pendientes -> FC-001
+Confirmados: 0 | Rechazados: 0 | Intentos sin conexion: 3
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 1 en cola | 0 confirmados | 0 rechazados por el central
+  >>> CENTRAL SIN RESPUESTA: Central no disponible en localhost:5052 (Connection refused: getsockopt)
+  >>> La caja sigue operando; los documentos esperan en la cola local y se reintentan.
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cola de envio (FIFO): 0 pendientes -> (ninguno)
+Confirmados: 1 | Rechazados: 0 | Intentos sin conexion: 3
+
+==========================================================================
+  SIFAC - CONSOLA DE CAJA CAJA-02   (Central localhost:5052 como CAJA-02@20261215-183942)
+==========================================================================
+Documento en curso: [ninguno]
+Envio: 0 en cola | 1 confirmados | 0 rechazados por el central
+--------------------------------------------------------------------------
+ 1. Abrir factura (CONTADO / CREDITO)     8. Cierre de caja del dia
+ 2. Abrir nota de credito                 9. Documentos del dia por monto
+ 3. Abrir proforma                       10. Buscar documento por numero
+ 4. Agregar linea                        11. Facturar documento actual en dolares
+ 5. Deshacer ultima linea                12. Ver tipo de cambio (BCCR)
+ 6. Ver documento, historial e inventario 13. Estado de la cola de envio
+ 7. Cerrar documento y enviar al central  0. Salir
+Opcion: Cerrando la caja: se espera a que el hilo envie los documentos pendientes...
+Resumen -> Producidos: 1 | Confirmados: 1 | Rechazados: 0 | Pendientes: 0
+Sesion finalizada.

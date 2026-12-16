@@ -1,0 +1,15 @@
+==================================================================
+ EVIDENCIA ENTREGA 2: CONSECUTIVO DEL CENTRAL ANTE CAJAS CONCURRENTES
+==================================================================
+10 cajas registran 10 documentos cada una al mismo tiempo (100 documentos).
+
+--- 1. ASIGNACION SIN SINCRONIZAR (condicion de carrera provocada) ---
+Consecutivos entregados: 100
+Consecutivos distintos:  11   <-- 89 DOCUMENTOS CON NUMERO REPETIDO
+Ultimo consecutivo: CEN-000011 (debio ser CEN-000100)
+
+--- 2. ServicioCentral.registrar() SYNCHRONIZED (corregido) ---
+Consecutivos entregados: 100
+Consecutivos distintos:  100   <-- SIN REPETIDOS
+Registrados en el central: 100
+Stock de CLV-02 en el central: 500 -> 400 (bajo exactamente 100)
