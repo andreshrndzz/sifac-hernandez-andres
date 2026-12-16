@@ -1,6 +1,9 @@
 package sifac.comun.datos;
 
-public class ServicioPadronException extends RuntimeException {
+/**
+ * Falla específica del Servidor de Padrón (Semana 11).
+ */
+public class ServicioPadronException extends ServicioExternoException {
 
     public ServicioPadronException(String mensaje) {
         super(mensaje);

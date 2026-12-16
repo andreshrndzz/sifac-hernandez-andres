@@ -1,6 +1,6 @@
 // IA: le pedi la definicion de la interfaz para el repositorio de tipo de cambio
 // y mantuve unicamente las dos firmas de metodos del contrato sin implementaciones.
-package sifac.servidor.datos;
+package sifac.comun.datos;
 
 import sifac.comun.entidades.TipoCambio;
 

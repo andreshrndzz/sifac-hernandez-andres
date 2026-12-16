@@ -1,6 +1,6 @@
 // IA: le pedi la implementacion en memoria de RepositorioTipoCambio con ArrayList
 // y verifique que obtenerPorFecha devuelva null en fines de semana sin lanzar excepcion.
-package sifac.servidor.datos;
+package sifac.comun.datos;
 
 import java.util.ArrayList;
 import java.util.List;

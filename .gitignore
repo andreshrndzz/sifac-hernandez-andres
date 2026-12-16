@@ -8,3 +8,7 @@ padron_completo/
 PADRON_COMPLETO.txt
 PADRON_SINTETICO.txt
 Distelec.txt
+# Datos locales generados en ejecucion (cache, documentos del central) y credenciales
+/datos/
+/config/bccr.properties
+*.log
