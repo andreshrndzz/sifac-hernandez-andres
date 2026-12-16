@@ -36,6 +36,8 @@ public final class ProtocoloCentral {
     public static final String SALIR = "SALIR";
 
     private static final int CAMPOS_DOCUMENTO = 10;
+    /** Límite de negocio por línea: evita cantidades absurdas o desbordes del inventario. */
+    public static final int CANTIDAD_MAXIMA_POR_LINEA = 100_000;
 
     private ProtocoloCentral() {
     }
@@ -123,7 +125,7 @@ public final class ProtocoloCentral {
             } catch (NumberFormatException ex) {
                 throw new IllegalArgumentException("Cantidad no numerica: " + parte);
             }
-            if (cantidad <= 0) {
+            if (cantidad <= 0 || cantidad > CANTIDAD_MAXIMA_POR_LINEA) {
                 throw new IllegalArgumentException("Cantidad invalida: " + parte);
             }
             lineas.add(new SolicitudRegistro.Linea(cc[0].trim(), cantidad));

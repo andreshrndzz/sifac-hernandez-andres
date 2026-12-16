@@ -1,0 +1,5 @@
+# Copie este archivo como bccr.properties (en esta misma carpeta) y pegue su token
+# generado en https://www.bccr.fi.cr/indicadores-economicos  (Mi Perfil > Generar token).
+# bccr.properties esta en .gitignore: el token nunca se sube al repositorio.
+# Alternativa: definir la variable de entorno BCCR_TOKEN.
+token=PEGUE_AQUI_SU_TOKEN

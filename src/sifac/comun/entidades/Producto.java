@@ -41,7 +41,7 @@ public class Producto {
         if (cantidad <= 0) {
             throw new IllegalArgumentException("Cantidad invalida");
         }
-        existencias += cantidad;
+        existencias = Math.addExact(existencias, cantidad); // falla en vez de desbordarse a negativo
     }
 
     /**

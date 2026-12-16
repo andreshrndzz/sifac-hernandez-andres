@@ -128,4 +128,49 @@ public class ColaEnvio {
     public synchronized int getCantidad() {
         return cantidad;
     }
+
+    /**
+     * Entrega 2: devuelve un documento al FRENTE de la cola cuando su envío
+     * falló por la red. Va al frente (no al final) para respetar el orden de
+     * emisión: el central debe recibir los documentos en el orden en que se
+     * cerraron. Se permite aunque la cola esté cerrada, porque no es un
+     * documento nuevo sino uno que ya estaba pendiente.
+     */
+    public synchronized void devolverAlFrente(Documento d) {
+        NodoDoc nuevo = new NodoDoc(d);
+        nuevo.setSiguiente(frente);
+        frente = nuevo;
+        if (fin == null) {
+            fin = nuevo;
+        }
+        cantidad++;
+        notifyAll();
+    }
+
+    /**
+     * Pausa del consumidor antes de reintentar un envío. Usa wait(ms) sobre el
+     * monitor de la cola (no Thread.sleep) para que cerrar() o un encolar()
+     * nuevo lo despierten de inmediato.
+     */
+    public synchronized void esperarAntesDeReintentar(long ms) throws InterruptedException {
+        if (!cerrada) {
+            wait(ms);
+        }
+    }
+
+    /**
+     * Números de los documentos pendientes, del frente al final.
+     */
+    public synchronized String listarPendientes() {
+        StringBuilder sb = new StringBuilder();
+        NodoDoc actual = frente;
+        while (actual != null) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(actual.getDato().getNumero());
+            actual = actual.getSiguiente();
+        }
+        return sb.length() == 0 ? "(ninguno)" : sb.toString();
+    }
 }

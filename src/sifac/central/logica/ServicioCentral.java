@@ -83,7 +83,7 @@ public class ServicioCentral {
                 doc.aplicarAlInventario(linea.getProducto(), linea.getCantidad());
                 aplicadas.add(linea);
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException | ArithmeticException ex) {
             revertir(doc, aplicadas);
             rechazados++;
             return ConfirmacionEnvio.rechazado(ex.getMessage());
