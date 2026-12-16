@@ -16,4 +16,15 @@ public class NotaCredito extends Documento {
     public double calcularTotal() {
         return -(getSubtotal() * (1 + IMPUESTO));
     }
+
+    /** Una devolucion regresa la mercaderia a la bodega: repone existencias. */
+    @Override
+    public void aplicarAlInventario(Producto producto, int cantidad) {
+        producto.reponerExistencias(cantidad);
+    }
+
+    @Override
+    public void revertirDelInventario(Producto producto, int cantidad) {
+        producto.descontarExistencias(cantidad);
+    }
 }

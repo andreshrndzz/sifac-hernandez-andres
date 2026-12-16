@@ -38,9 +38,10 @@ public class Producto {
      * línea).
      */
     public synchronized void reponerExistencias(int cantidad) {
-        if (cantidad > 0) {
-            existencias += cantidad;
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("Cantidad invalida");
         }
+        existencias += cantidad;
     }
 
     /**

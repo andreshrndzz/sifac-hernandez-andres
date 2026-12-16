@@ -18,4 +18,15 @@ public class FacturaContado extends Documento {
         double subtotalConImpuesto = getSubtotal() * (1 + IMPUESTO);
         return subtotalConImpuesto * (1 - DESCUENTO);
     }
+
+    /** Una venta saca mercaderia de la bodega: descuenta existencias. */
+    @Override
+    public void aplicarAlInventario(Producto producto, int cantidad) {
+        producto.descontarExistencias(cantidad);
+    }
+
+    @Override
+    public void revertirDelInventario(Producto producto, int cantidad) {
+        producto.reponerExistencias(cantidad);
+    }
 }

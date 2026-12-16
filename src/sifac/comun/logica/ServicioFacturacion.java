@@ -35,6 +35,7 @@ public class ServicioFacturacion {
     private final PilaOperaciones pilaDeshacer;
     private final ColaEnvio colaEnvio;
     private Documento ultimoDocumentoModificado;
+    private final List<Documento> documentosDelDia;
 
     // Hilo consumidor en segundo plano (Semanas 8, 9 y 10)
     private Thread hiloEnvio;
@@ -50,6 +51,7 @@ public class ServicioFacturacion {
         this.consecutivoProforma = 0;
         this.pilaDeshacer = new PilaOperaciones();
         this.colaEnvio = new ColaEnvio();
+        this.documentosDelDia = new ArrayList<>();
         this.procesandoEnvio = false;
         this.documentosEnviados = 0;
     }
@@ -93,13 +95,20 @@ public class ServicioFacturacion {
     }
 
     /**
-     * Agrega una línea validando cantidad > 0, existencia del producto y stock
-     * suficiente en inventario, y apila la línea en PilaOperaciones (Semanas 2,
-     * 5 y 9).
+     * Agrega una línea validando cantidad > 0, que el documento siga abierto y
+     * que el producto exista; luego aplica el efecto del documento sobre el
+     * inventario y apila la línea en PilaOperaciones (Semanas 2, 5 y 9).
+     *
+     * Corrección de la Entrega 1: el efecto sobre las existencias lo decide el
+     * propio documento (polimorfismo). Una factura descuenta y rechaza si no
+     * alcanza, una nota de crédito repone y una proforma no toca el stock.
      */
     public void agregarLinea(Documento d, String codigo, int cantidad) {
         if (d == null) {
             throw new IllegalArgumentException("No hay documento abierto");
+        }
+        if (d.estaCerrado()) {
+            throw new IllegalStateException("El documento " + d.getNumero() + " ya esta cerrado y no admite lineas");
         }
         if (cantidad <= 0) {
             throw new IllegalArgumentException("Cantidad invalida");
@@ -108,8 +117,8 @@ public class ServicioFacturacion {
         if (producto == null) {
             throw new IllegalArgumentException("Producto no encontrado");
         }
-        // Descuento sincronizado de inventario (rechaza si no alcanza)
-        producto.descontarExistencias(cantidad);
+        // Efecto polimórfico y sincronizado sobre el inventario (rechaza si no alcanza)
+        d.aplicarAlInventario(producto, cantidad);
 
         d.agregarLinea(producto, cantidad);
         LineaDetalle recienAgregada = d.getUltimaLinea();
@@ -119,19 +128,21 @@ public class ServicioFacturacion {
 
     /**
      * Deshace la última línea agregada al documento indicado usando
-     * PilaOperaciones y repone las existencias en el inventario.
+     * PilaOperaciones y revierte su efecto en el inventario.
+     * Un documento cerrado no se puede deshacer: devuelve false sin tocar nada.
      */
     public boolean deshacerUltimaLinea(Documento d) {
-        if (d == null || pilaDeshacer.estaVacia()) {
+        if (d == null || d.estaCerrado() || pilaDeshacer.estaVacia()) {
+            return false;
+        }
+        // La cima de la pila debe ser la última línea de ESTE documento
+        if (pilaDeshacer.verCima() != d.getUltimaLinea()) {
             return false;
         }
         LineaDetalle desapilada = pilaDeshacer.desapilar();
-        if (desapilada == null) {
-            return false;
-        }
         boolean eliminada = d.eliminarUltimaLinea();
-        if (eliminada && desapilada.getProducto() != null) {
-            desapilada.getProducto().reponerExistencias(desapilada.getCantidad());
+        if (eliminada) {
+            d.revertirDelInventario(desapilada.getProducto(), desapilada.getCantidad());
         }
         return eliminada;
     }
@@ -146,16 +157,29 @@ public class ServicioFacturacion {
 
     /**
      * Cierra el documento, registra los estados CERRADO y PENDIENTE_ENVIO en su
-     * historial de nodos y lo encola en ColaEnvio (Semanas 3, 5 y 10).
+     * historial de nodos, lo agrega a los documentos del día y lo encola en
+     * ColaEnvio (Semanas 3, 5 y 10). Rechaza cerrar dos veces el mismo documento.
      */
     public void cerrarDocumento(Documento d) {
         if (d == null) {
             throw new IllegalArgumentException("No hay documento abierto para cerrar");
         }
-        d.cambiarEstado("CERRADO");
+        d.cerrar(); // lanza IllegalStateException si ya estaba cerrado o vacío
         d.cambiarEstado("PENDIENTE_ENVIO");
         pilaDeshacer.limpiar();
+        synchronized (documentosDelDia) {
+            documentosDelDia.add(d);
+        }
         colaEnvio.encolar(d);
+    }
+
+    /**
+     * Copia de los documentos cerrados en el día, en orden de emisión.
+     */
+    public List<Documento> getDocumentosDelDia() {
+        synchronized (documentosDelDia) {
+            return new ArrayList<>(documentosDelDia);
+        }
     }
 
     /**

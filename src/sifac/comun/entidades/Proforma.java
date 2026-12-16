@@ -28,4 +28,20 @@ public class Proforma extends Documento {
     public void setDiasVigencia(int diasVigencia) {
         this.diasVigencia = diasVigencia;
     }
+
+    /**
+     * Una cotizacion no compromete mercaderia (material de Semana 1):
+     * no toca las existencias. Solo valida que la cantidad sea positiva.
+     */
+    @Override
+    public void aplicarAlInventario(Producto producto, int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("Cantidad invalida");
+        }
+    }
+
+    @Override
+    public void revertirDelInventario(Producto producto, int cantidad) {
+        // Nada que revertir: la proforma nunca desconto existencias.
+    }
 }

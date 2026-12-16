@@ -13,15 +13,28 @@ import sifac.comun.estructuras.HistorialEstados;
  */
 /**
  * Clase abstracta que representa un documento comercial de la ferretería.
- * Define la estructura común y delega el cálculo del total a las subclases.
+ * Define la estructura común y delega en las subclases dos decisiones que
+ * dependen del tipo: el cálculo del total y el efecto sobre el inventario.
+ *
+ * Invariante (corrección de la Entrega 1): un documento cerrado ya no se puede
+ * modificar ni volver a cerrar. Las líneas solo cambian mientras está ABIERTO.
  */
 public abstract class Documento implements Comparable<Documento> {
+
+    public static final String ESTADO_ABIERTO = "ABIERTO";
+    public static final String ESTADO_CERRADO = "CERRADO";
 
     protected String numero;
     protected LocalDate fecha;
     protected Cliente cliente;
-    private List<LineaDetalle> lineas;
-    private HistorialEstados historial;
+    private final List<LineaDetalle> lineas;
+    private final HistorialEstados historial;
+
+    /*
+     * volatile: el hilo consumidor de la cola lee este indicador mientras el
+     * hilo del menú lo escribe; volatile garantiza que vea el valor más reciente.
+     */
+    private volatile boolean cerrado;
 
     /**
      * Constructor que recibe el número y el cliente. La fecha se fija
@@ -36,7 +49,8 @@ public abstract class Documento implements Comparable<Documento> {
         this.fecha = LocalDate.now();
         this.lineas = new ArrayList<>();
         this.historial = new HistorialEstados();
-        this.historial.registrarEstado("ABIERTO");
+        this.historial.registrarEstado(ESTADO_ABIERTO);
+        this.cerrado = false;
     }
 
     public String getNumero() {
@@ -70,6 +84,30 @@ public abstract class Documento implements Comparable<Documento> {
         return this.historial;
     }
 
+    public boolean estaCerrado() {
+        return cerrado;
+    }
+
+    /**
+     * Cierra el documento: a partir de aquí sus líneas quedan congeladas.
+     * Rechaza volver a cerrar un documento cerrado y cerrar uno sin líneas.
+     */
+    public void cerrar() {
+        validarAbierto();
+        if (lineas.isEmpty()) {
+            throw new IllegalStateException("El documento " + numero + " no tiene lineas: no se puede cerrar");
+        }
+        cerrado = true;
+        cambiarEstado(ESTADO_CERRADO);
+    }
+
+    private void validarAbierto() {
+        if (cerrado) {
+            throw new IllegalStateException("El documento " + numero
+                    + " ya esta cerrado (" + getEstadoActual() + ") y no admite cambios");
+        }
+    }
+
     /**
      * Agrega una línea de detalle al documento. La línea se crea internamente
      * (composición): el documento construye sus propias partes.
@@ -78,6 +116,7 @@ public abstract class Documento implements Comparable<Documento> {
      * @param cantidad cantidad del producto
      */
     public void agregarLinea(Producto p, int cantidad) {
+        validarAbierto();
         lineas.add(new LineaDetalle(p, cantidad));
     }
 
@@ -86,6 +125,7 @@ public abstract class Documento implements Comparable<Documento> {
      * se eliminó alguna, false si no había líneas.
      */
     public boolean eliminarUltimaLinea() {
+        validarAbierto();
         if (lineas.isEmpty()) {
             return false;
         }
@@ -144,6 +184,23 @@ public abstract class Documento implements Comparable<Documento> {
      * @return el total calculado según el tipo de documento
      */
     public abstract double calcularTotal();
+
+    /**
+     * Efecto de una línea de este documento sobre las existencias.
+     * Corrección de la Entrega 1: antes todas las líneas descontaban stock.
+     * Ahora cada subclase decide, sin condicionales por tipo:
+     * facturas descuentan, la nota de crédito repone y la proforma no toca.
+     *
+     * @param producto producto de la línea
+     * @param cantidad unidades de la línea
+     */
+    public abstract void aplicarAlInventario(Producto producto, int cantidad);
+
+    /**
+     * Operación inversa de aplicarAlInventario: se usa al deshacer una línea
+     * o al compensar un documento rechazado.
+     */
+    public abstract void revertirDelInventario(Producto producto, int cantidad);
 
     /**
      * Define el orden natural del documento: por su número (código).

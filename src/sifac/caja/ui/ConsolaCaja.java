@@ -1,6 +1,5 @@
 package sifac.caja.ui;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import sifac.comun.datos.RepositorioClientes;
@@ -36,7 +35,6 @@ public class ConsolaCaja {
      * funcionales de la Entrega 1.
      */
     public void ejecutar(Scanner sc) {
-        List<Documento> delDia = new ArrayList<>();
         Documento actual = null;
         boolean salir = false;
 
@@ -71,6 +69,7 @@ public class ConsolaCaja {
             System.out.print("Opcion: ");
 
             String opcion = sc.nextLine().trim();
+            List<Documento> delDia = servicio.getDocumentosDelDia();
 
             switch (opcion) {
                 case "1":
@@ -159,7 +158,7 @@ public class ConsolaCaja {
                                 + " (Stock restante: " + p.getExistencias() + ")");
                     } catch (NumberFormatException e) {
                         System.out.println("Error: Ingrese una cantidad numerica valida.");
-                    } catch (IllegalArgumentException e) {
+                    } catch (IllegalArgumentException | IllegalStateException e) {
                         System.out.println("Error: " + e.getMessage());
                     }
                     break;
@@ -201,12 +200,16 @@ public class ConsolaCaja {
                         System.out.println("No hay documento abierto.");
                         break;
                     }
-                    servicio.cerrarDocumento(actual);
+                    try {
+                        servicio.cerrarDocumento(actual);
+                    } catch (IllegalStateException e) {
+                        System.out.println("AVISO | " + e.getMessage());
+                        break;
+                    }
                     System.out.println("Documento cerrado: " + actual.describir());
                     System.out.printf("   Total: %.2f%n", actual.calcularTotal());
                     System.out.println("   Historial: " + actual.verHistorialEstados());
                     System.out.println("   (Encolado en ColaEnvio; el hilo en segundo plano lo enviara automaticamente)");
-                    delDia.add(actual);
                     actual = null;
                     break;
 
