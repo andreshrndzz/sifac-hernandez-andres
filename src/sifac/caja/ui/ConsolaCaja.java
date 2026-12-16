@@ -302,6 +302,7 @@ public class ConsolaCaja {
             String host = args[0];
             int puerto = Integer.parseInt(args[1]);
             repoClientes = new RepositorioClientesPadron(host, puerto);
+            repoClientes = new sifac.comun.datos.RepositorioClientesConRespaldo(repoClientes, java.nio.file.Path.of("datos", "clientes_cache.txt"), m -> System.out.println("  >>> AVISO: " + m));
         } else {
             repoClientes = new RepositorioClientesMemoria();
         }
